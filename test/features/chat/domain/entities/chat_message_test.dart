@@ -36,7 +36,10 @@ void main() {
       });
 
       test('is true when there is a real thought summary', () {
-        expect(fakeChatMessage(thoughts: 'فكرت في المسألة خطوة بخطوة').hasThoughts, isTrue);
+        expect(
+          fakeChatMessage(thoughts: 'فكرت في المسألة خطوة بخطوة').hasThoughts,
+          isTrue,
+        );
       });
     });
 
@@ -46,7 +49,9 @@ void main() {
       });
 
       test('is true with at least one source', () {
-        const sources = [MessageSource(title: 'ويكيبيديا', url: 'https://ar.wikipedia.org')];
+        const sources = [
+          MessageSource(title: 'ويكيبيديا', url: 'https://ar.wikipedia.org'),
+        ];
 
         expect(fakeChatMessage(sources: sources).hasSources, isTrue);
       });
@@ -62,7 +67,10 @@ void main() {
 
       test('editing metadata changes the message identity', () {
         final original = fakeChatMessage();
-        final edited = fakeChatMessage(isEdited: true, editedAt: DateTime(2024, 5, 2));
+        final edited = fakeChatMessage(
+          isEdited: true,
+          editedAt: DateTime(2024, 5, 2),
+        );
 
         expect(original, isNot(edited));
       });

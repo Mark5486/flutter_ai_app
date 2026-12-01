@@ -50,7 +50,6 @@ class ChatMessage extends Equatable {
 
   final bool isEdited;
 
-  
   final String? originalText;
 
   final DateTime? editedAt;

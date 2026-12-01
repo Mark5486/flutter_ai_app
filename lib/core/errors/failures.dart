@@ -1,44 +1,71 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 abstract class Failure extends Equatable {
-  final String message;
+  final String? _custom;
 
-  const Failure(this.message);
+  const Failure([String? message]) : _custom = message;
+
+  String get defaultMessage;
+
+  String get message => _custom ?? defaultMessage;
 
   @override
   List<Object?> get props => [message];
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure([super.message = 'حدث خطأ في الخادم']);
+  const ServerFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errServer;
 }
 
 class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'لا يوجد اتصال بالإنترنت']);
+  const NetworkFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errNetwork;
 }
 
 class CacheFailure extends Failure {
-  const CacheFailure([super.message = 'حدث خطأ في التخزين المحلي']);
+  const CacheFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errCache;
 }
 
 class AuthenticationFailure extends Failure {
-  const AuthenticationFailure([super.message = 'فشل تسجيل الدخول']);
+  const AuthenticationFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errAuth;
 }
 
 class PermissionFailure extends Failure {
-  const PermissionFailure([super.message = 'ليس لديك الصلاحية المطلوبة']);
+  const PermissionFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errPermission;
 }
 
 class FileFailure extends Failure {
-  const FileFailure([super.message = 'حدث خطأ أثناء التعامل مع الملف']);
+  const FileFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errFile;
 }
 
 class AIFailure extends Failure {
-  const AIFailure([
-    super.message = 'حدث خطأ أثناء التواصل مع الذكاء الاصطناعي',
-  ]);
+  const AIFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errAi;
 }
 
 class UnknownFailure extends Failure {
-  const UnknownFailure([super.message = 'حدث خطأ غير متوقع']);
+  const UnknownFailure([super.message]);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.errUnknown;
 }

@@ -6,22 +6,21 @@ abstract final class FirestoreCollections {
 }
 
 abstract final class LocalStorageKeys {
-  
   static const String userId = 'user_id';
   static const String userEmail = 'user_email';
   static const String userName = 'user_name';
   static const String authToken = 'auth_token';
 
-  
   static const String themeMode = 'theme_mode';
   static const String locale = 'app_locale';
   static const String onboardingCompleted = 'onboarding_completed';
 
-  
   static const String lastConversationId = 'last_conversation_id';
   static const String voiceEnabled = 'voice_enabled';
   static const String memoryEnabled = 'memory_enabled';
   static const String selectedSystemPrompt = 'selected_system_prompt';
+
+  static const String cachedMessagesPrefix = 'cached_messages_';
 }
 
 abstract final class HiveBoxes {

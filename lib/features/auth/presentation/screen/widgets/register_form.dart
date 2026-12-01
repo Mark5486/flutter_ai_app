@@ -7,6 +7,7 @@ import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/custom_
 import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/custom_text_field.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ai_app/core/utils/validators.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({super.key});
@@ -49,37 +50,36 @@ class _RegisterFormState extends State<RegisterForm> {
           key: _formKey,
           child: Column(
             children: [
-              const AuthHeader(
-                title: 'إنشاء حساب جديد',
-                subtitle:
-                    'قم بإنشاء حسابك للاستفادة من مميزات الذكاء الاصطناعي',
+              AuthHeader(
+                title: context.l10n.registerTitle,
+                subtitle: context.l10n.registerSubtitle,
               ),
               const SizedBox(height: 36),
               CustomTextField(
                 controller: _nameController,
-                label: 'الاسم الكامل',
+                label: context.l10n.name,
                 prefixIcon: Icons.person_outline,
-                validator: Validators.name,
+                validator: (value) => Validators.name(value, context.l10n),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _emailController,
-                label: 'البريد الإلكتروني',
+                label: context.l10n.email,
                 prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
-                validator: Validators.email,
+                validator: (value) => Validators.email(value, context.l10n),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _passwordController,
-                label: 'كلمة المرور',
+                label: context.l10n.password,
                 prefixIcon: Icons.lock_outline,
                 isPassword: true,
-                validator: Validators.password,
+                validator: (value) => Validators.password(value, context.l10n),
               ),
               const SizedBox(height: 28),
               CustomPrimaryButton(
-                text: 'إنشاء الحساب',
+                text: context.l10n.register,
                 isLoading: isLoading,
                 onPressed: _onRegisterPressed,
               ),
@@ -90,7 +90,7 @@ class _RegisterFormState extends State<RegisterForm> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
-                      'أو',
+                      context.l10n.orDivider,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
                         fontSize: 13,
@@ -102,7 +102,7 @@ class _RegisterFormState extends State<RegisterForm> {
               ),
               const SizedBox(height: 18),
               CustomSocialButton(
-                label: 'التسجيل بواسطة Google',
+                label: context.l10n.continueWithGoogle,
                 icon: Icons.g_mobiledata,
                 isLoading: isLoading,
                 onPressed: () => context.read<AuthCubit>().signInWithGoogle(),

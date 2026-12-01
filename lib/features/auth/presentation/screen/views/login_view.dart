@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
@@ -7,6 +8,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const DarkSurface(child: _LoginViewContent());
+  }
+}
+
+class _LoginViewContent extends StatelessWidget {
+  const _LoginViewContent();
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +34,11 @@ class LoginView extends StatelessWidget {
       child: Scaffold(
         body: Container(
           decoration: const BoxDecoration(gradient: AppTheme.pageGradient),
-          child: SafeArea(
+          child: const SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: _GlassCard(child: const LoginForm()),
+                padding: EdgeInsets.all(20),
+                child: _GlassCard(child: LoginForm()),
               ),
             ),
           ),

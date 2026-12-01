@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 Future<Uint8List> readRecordingBytes(
   String path, {
@@ -9,7 +10,7 @@ Future<Uint8List> readRecordingBytes(
   try {
     final response = await httpClient.get(Uri.parse(path));
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw StateError('تعذر قراءة التسجيل الصوتي من المتصفح.');
+      throw StateError(CurrentL10n.strings.audioBrowserReadFailed);
     }
     return response.bodyBytes;
   } finally {

@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/di/attachment_locator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,9 +13,23 @@ import '../cubit/chat_actor_state.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
 import '../widgets/message_bubble.dart';
+import 'package:flutter_ai_app/core/constants/app_routes.dart';
+import 'package:flutter_ai_app/features/chat/presentation/pages/chat_search_page.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
+import 'package:flutter_ai_app/features/chat/domain/entities/chat_message.dart';
+import 'package:flutter_ai_app/features/chat/presentation/utils/chat_exporter.dart';
 
 class ChatView extends StatelessWidget {
   const ChatView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const DarkSurface(child: _ChatViewContent());
+  }
+}
+
+class _ChatViewContent extends StatelessWidget {
+  const _ChatViewContent();
 
   @override
   Widget build(BuildContext context) {
@@ -25,15 +40,14 @@ class ChatView extends StatelessWidget {
           listener: _showError,
         ),
         BlocListener<ChatActorCubit, ChatActorState>(
-          listenWhen:
-              (previous, current) => current is ChatActorEditSuccess,
+          listenWhen: (previous, current) => current is ChatActorEditSuccess,
           listener: (context, state) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
-                const SnackBar(
-                  content: Text('تم تعديل الرسالة، جارٍ توليد رد جديد...'),
-                  duration: Duration(seconds: 3),
+                SnackBar(
+                  content: Text(context.l10n.messageEditedRegenerating),
+                  duration: const Duration(seconds: 3),
                 ),
               );
           },
@@ -52,14 +66,13 @@ class ChatView extends StatelessWidget {
           child: SafeArea(
             child: Center(
               child: ConstrainedBox(
-                
-                
                 constraints: const BoxConstraints(maxWidth: 880),
-                child: Column(
+                child: const Column(
                   children: [
-                    const _ChatHeader(),
-                    const Expanded(child: _ChatMessagesList()),
-                    const _ChatComposer(),
+                    _ChatHeader(),
+                    Expanded(child: _ChatMessagesList()),
+                    _QuickReplies(),
+                    _ChatComposer(),
                   ],
                 ),
               ),
@@ -107,82 +120,189 @@ class _ChatHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
-      child: Row(
-        children: [
-          IconButton(
-            icon: const Icon(Icons.menu_rounded),
-            tooltip: 'المحادثات السابقة',
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-          const SizedBox(width: 4),
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF8E6BFF), Color(0xFF5B3DD8)],
+    final chatState = context.select<ChatCubit, ChatState>(
+      (cubit) => cubit.state,
+    );
+    final chatId = chatState is ChatSuccess ? chatState.chatId : '';
+
+    final exportAction =
+        chatId.isEmpty ? null : () => _export(context, chatState);
+    final searchAction =
+        chatId.isEmpty
+            ? null
+            : () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => ChatSearchPage(chatId: chatId),
               ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF9F7BFF).withValues(alpha: 0.35),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: const Icon(Icons.smart_toy_rounded, color: Colors.white),
-          ),
-          const SizedBox(width: 12),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'مساعدك الذكي',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
+            );
+    void openSettings() => Navigator.pushNamed(context, AppRoutes.settings);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 560;
+
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.menu_rounded),
+                tooltip: context.l10n.previousChats,
+                onPressed: () => Scaffold.of(context).openDrawer(),
+              ),
+              if (!compact) ...[
+                const SizedBox(width: 4),
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF8E6BFF), Color(0xFF5B3DD8)],
+                    ),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF9F7BFF).withValues(alpha: 0.35),
+                        blurRadius: 18,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.smart_toy_rounded,
                     color: Colors.white,
                   ),
                 ),
-                Row(
+              ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.circle, color: Color(0xFF00D4A0), size: 8),
-                    SizedBox(width: 4),
                     Text(
-                      'متصل الآن',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white60,
+                      context.l10n.assistantName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
                       ),
+                    ),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.circle,
+                          color: Color(0xFF00D4A0),
+                          size: 8,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            context.l10n.onlineNow,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.white60,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          IconButton(
-            icon: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.add_comment_outlined, size: 18),
-            ),
-            tooltip: 'محادثة جديدة',
-            onPressed: () {
-              Navigator.pushReplacementNamed(context, '/chat', arguments: '');
-            },
+              if (compact)
+                PopupMenuButton<VoidCallback>(
+                  icon: const Icon(Icons.more_vert_rounded),
+                  onSelected: (action) => action(),
+                  itemBuilder:
+                      (context) => [
+                        if (exportAction != null)
+                          PopupMenuItem<VoidCallback>(
+                            value: exportAction,
+                            child: Text(context.l10n.exportChat),
+                          ),
+                        if (searchAction != null)
+                          PopupMenuItem<VoidCallback>(
+                            value: searchAction,
+                            child: Text(context.l10n.searchChat),
+                          ),
+                        PopupMenuItem<VoidCallback>(
+                          value: openSettings,
+                          child: Text(context.l10n.settings),
+                        ),
+                      ],
+                )
+              else ...[
+                IconButton(
+                  icon: const Icon(Icons.ios_share_rounded, size: 20),
+                  tooltip: context.l10n.exportChat,
+                  onPressed: exportAction,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.search_rounded, size: 20),
+                  tooltip: context.l10n.searchChat,
+                  onPressed: searchAction,
+                ),
+                IconButton(
+                  icon: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.08),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.settings_outlined, size: 18),
+                  ),
+                  tooltip: context.l10n.settings,
+                  onPressed: openSettings,
+                ),
+              ],
+              IconButton(
+                icon: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.add_comment_outlined, size: 18),
+                ),
+                tooltip: context.l10n.newChat,
+                onPressed: () {
+                  Navigator.pushReplacementNamed(
+                    context,
+                    '/chat',
+                    arguments: '',
+                  );
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
+  }
+
+  Future<void> _export(BuildContext context, ChatState state) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failureText = context.l10n.exportFailed;
+    final messages =
+        state is ChatSuccess ? state.messages : const <ChatMessage>[];
+
+    final exported = await exportConversationAsHtml(
+      messages: messages,
+      title: context.l10n.assistantName,
+    );
+
+    if (!exported) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(failureText)));
+    }
   }
 }
 
@@ -205,10 +325,10 @@ class _ChatComposer extends StatelessWidget {
 
         final sendError =
             state is ChatSuccess
-            ? state.sendError
-            : state is ChatError
-            ? state.message
-            : null;
+                ? state.sendError
+                : state is ChatError
+                ? state.message
+                : null;
 
         if (sendError != null) {
           if (isAttachmentUploading) attachmentCubit.uploadFailed(sendError);
@@ -290,11 +410,11 @@ class _ChatSessionsDrawer extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            const ListTile(
-              leading: Icon(Icons.history),
+            ListTile(
+              leading: const Icon(Icons.history),
               title: Text(
-                'المحادثات السابقة',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                context.l10n.previousChats,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
             const Divider(),
@@ -316,8 +436,8 @@ class _ChatSessionsDrawer extends StatelessWidget {
                     (failure) => Center(child: Text(failure.message)),
                     (sessions) {
                       if (sessions.isEmpty) {
-                        return const Center(
-                          child: Text('لا توجد محادثات سابقة'),
+                        return Center(
+                          child: Text(context.l10n.noPreviousChats),
                         );
                       }
 
@@ -471,10 +591,10 @@ class _ChatMessagesListState extends State<_ChatMessagesList> {
 class _EmptyChatState extends StatelessWidget {
   const _EmptyChatState();
 
-  static const _suggestions = [
-    'اشرح لي Flutter في ثلاث نقاط',
-    'اكتب لي خطة مذاكرة أسبوعية',
-    'لخّص لي آخر أخبار التقنية',
+  static List<String> _suggestions(BuildContext context) => [
+    context.l10n.suggestionFlutter,
+    context.l10n.suggestionStudyPlan,
+    context.l10n.suggestionTechNews,
   ];
 
   @override
@@ -510,22 +630,22 @@ class _EmptyChatState extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'اسألني أي حاجة',
-              style: TextStyle(
+            Text(
+              context.l10n.askAnything,
+              style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'نص، صورة، أو صوت — وردّي يوصلك في ثواني',
-              style: TextStyle(fontSize: 14, color: Colors.white60),
+            Text(
+              context.l10n.chatEmptySubtitle,
+              style: const TextStyle(fontSize: 14, color: Colors.white60),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 28),
-            ..._suggestions.map(
+            ..._suggestions(context).map(
               (suggestion) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: InkWell(
@@ -553,11 +673,13 @@ class _EmptyChatState extends StatelessWidget {
                           size: 18,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          suggestion,
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 13,
+                        Flexible(
+                          child: Text(
+                            suggestion,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ],
@@ -605,9 +727,57 @@ class _LoadOlderMessagesError extends StatelessWidget {
         child: TextButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh),
-          label: Text('تعذر تحميل رسائل أقدم: $message'),
+          label: Text(context.l10n.loadOlderFailed(message)),
         ),
       ),
+    );
+  }
+}
+
+class _QuickReplies extends StatelessWidget {
+  const _QuickReplies();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ChatCubit, ChatState>(
+      builder: (context, state) {
+        if (state is! ChatSuccess || state.isSending) {
+          return const SizedBox.shrink();
+        }
+
+        final replies = [
+          context.l10n.quickSummarize,
+          context.l10n.quickExplain,
+          context.l10n.quickExamples,
+          context.l10n.quickSteps,
+        ];
+
+        return SizedBox(
+          height: 44,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            itemCount: replies.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (context, index) {
+              final reply = replies[index];
+
+              return Center(
+                child: ActionChip(
+                  label: Text(reply),
+                  labelStyle: const TextStyle(
+                    fontSize: 12,
+                    color: Colors.white70,
+                  ),
+                  backgroundColor: Colors.white.withValues(alpha: 0.06),
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
+                  onPressed: () => context.read<ChatCubit>().sendMessage(reply),
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }

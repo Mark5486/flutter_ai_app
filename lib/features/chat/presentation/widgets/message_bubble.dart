@@ -5,9 +5,12 @@ import '../../domain/entities/chat_message.dart';
 import '../cubit/chat_actor_cubit.dart';
 import 'message_parts/message_audio_player.dart';
 import 'message_parts/message_image.dart';
+import 'message_parts/message_markdown.dart';
 import 'message_parts/message_sources.dart';
 import 'message_parts/message_status_row.dart';
 import 'message_parts/message_thoughts.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
+import '../utils/message_image_sharer.dart';
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({
@@ -43,12 +46,16 @@ class MessageBubble extends StatelessWidget {
                     .clamp(240.0, isUser ? 560.0 : 760.0)
                     .toDouble();
 
-            return AnimatedContainer(
+            final shareKey = GlobalKey();
+
+            final bubble = AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               constraints: BoxConstraints(maxWidth: maxBubbleWidth),
               margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-              padding: EdgeInsets.all(message.hasImage || message.hasAudio ? 6 : 0).add(
+              padding: EdgeInsets.all(
+                message.hasImage || message.hasAudio ? 6 : 0,
+              ).add(
                 message.text.trim().isEmpty
                     ? EdgeInsets.zero
                     : const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -72,7 +79,9 @@ class MessageBubble extends StatelessWidget {
                     message.isFailed
                         ? Border.all(color: const Color(0xFFFF5C7A), width: 1.2)
                         : !isUser
-                        ? Border.all(color: Colors.white.withValues(alpha: 0.07))
+                        ? Border.all(
+                          color: Colors.white.withValues(alpha: 0.07),
+                        )
                         : null,
                 boxShadow: [
                   BoxShadow(
@@ -92,7 +101,8 @@ class MessageBubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (message.hasImage) MessageImage(imageUrl: message.imageUrl!),
+                  if (message.hasImage)
+                    MessageImage(imageUrl: message.imageUrl!),
                   if (message.hasAudio)
                     MessageAudioPlayer(audioUrl: message.audioUrl!),
                   if (message.hasThoughts)
@@ -108,16 +118,22 @@ class MessageBubble extends StatelessWidget {
                       child:
                           isUser && message.hasOriginalText
                               ? _EditedMessageText(message: message)
-                              : Text(
-                                  message.text,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 15,
-                                    height: 1.45,
-                                  ),
+                              : isUser
+                              ? Text(
+                                message.text,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  height: 1.45,
                                 ),
+                              )
+                              : MessageMarkdown(
+                                messageId: message.id,
+                                text: message.text,
+                              ),
                     ),
-                  if (message.hasSources) MessageSources(sources: message.sources),
+                  if (message.hasSources)
+                    MessageSources(sources: message.sources),
                   if (isUser) ...[
                     Padding(
                       padding: EdgeInsets.only(
@@ -134,6 +150,17 @@ class MessageBubble extends StatelessWidget {
                   ],
                 ],
               ),
+            );
+
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment:
+                  isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              children: [
+                RepaintBoundary(key: shareKey, child: bubble),
+                if (!isUser && message.text.trim().isNotEmpty)
+                  _ShareReplyButton(shareKey: shareKey, text: message.text),
+              ],
             );
           },
         ),
@@ -159,8 +186,6 @@ class MessageBubble extends StatelessWidget {
     );
   }
 }
-
-
 
 class _EditMessageDialog extends StatefulWidget {
   const _EditMessageDialog({required this.initialText, required this.onSave});
@@ -191,26 +216,24 @@ class _EditMessageDialogState extends State<_EditMessageDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: const Color(0xFF1E1840),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
-      title: const Text('تعديل الرسالة'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      title: Text(context.l10n.editMessage),
       content: TextField(
         controller: _controller,
         maxLines: 5,
         autofocus: true,
         style: const TextStyle(color: Colors.white),
-        decoration: const InputDecoration(
-          hintText: 'اكتب النص الجديد...',
+        decoration: InputDecoration(
+          hintText: context.l10n.editMessageHint,
           border: InputBorder.none,
           filled: true,
-          fillColor: Color(0xFF151230),
+          fillColor: const Color(0xFF151230),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('إلغاء'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
@@ -224,21 +247,18 @@ class _EditMessageDialogState extends State<_EditMessageDialog> {
             final newText = _controller.text.trim();
             Navigator.pop(context);
 
-            if (newText.isEmpty ||
-                newText == widget.initialText.trim()) {
+            if (newText.isEmpty || newText == widget.initialText.trim()) {
               return;
             }
 
             widget.onSave(newText);
           },
-          child: const Text('حفظ'),
+          child: Text(context.l10n.save),
         ),
       ],
     );
   }
 }
-
-
 
 class _EditedMessageText extends StatefulWidget {
   const _EditedMessageText({required this.message});
@@ -256,9 +276,7 @@ class _EditedMessageTextState extends State<_EditedMessageText> {
   Widget build(BuildContext context) {
     final showingOriginal = _showingOriginal;
     final text =
-        showingOriginal
-            ? widget.message.originalText!
-            : widget.message.text;
+        showingOriginal ? widget.message.originalText! : widget.message.text;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -273,8 +291,7 @@ class _EditedMessageTextState extends State<_EditedMessageText> {
               color: showingOriginal ? Colors.white60 : Colors.white,
               fontSize: 15,
               height: 1.45,
-              fontStyle:
-                  showingOriginal ? FontStyle.italic : FontStyle.normal,
+              fontStyle: showingOriginal ? FontStyle.italic : FontStyle.normal,
             ),
           ),
         ),
@@ -283,8 +300,7 @@ class _EditedMessageTextState extends State<_EditedMessageText> {
           alignment: Alignment.centerRight,
           child: _EditedTogglePill(
             showingOriginal: showingOriginal,
-            onToggle:
-                () => setState(() => _showingOriginal = !showingOriginal),
+            onToggle: () => setState(() => _showingOriginal = !showingOriginal),
           ),
         ),
       ],
@@ -304,7 +320,10 @@ class _EditedTogglePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: showingOriginal ? 'عرض النص المعدّل' : 'عرض النص الأصلي',
+      message:
+          showingOriginal
+              ? context.l10n.showEditedText
+              : context.l10n.showOriginalText,
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: onToggle,
@@ -326,8 +345,60 @@ class _EditedTogglePill extends StatelessWidget {
               ),
               const SizedBox(width: 2),
               Text(
-                showingOriginal ? 'المعدّلة' : 'معدّلة',
+                showingOriginal
+                    ? context.l10n.editedVersion
+                    : context.l10n.edited,
                 style: const TextStyle(color: Colors.white54, fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShareReplyButton extends StatelessWidget {
+  const _ShareReplyButton({required this.shareKey, required this.text});
+
+  final GlobalKey shareKey;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, bottom: 6),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          final failureText = context.l10n.shareFailed;
+
+          final shared = await shareMessageAsImage(
+            boundaryKey: shareKey,
+            text: text,
+          );
+
+          if (!shared) {
+            messenger
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(failureText)));
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.ios_share_rounded,
+                size: 14,
+                color: Colors.white38,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                context.l10n.shareReply,
+                style: const TextStyle(color: Colors.white38, fontSize: 11),
               ),
             ],
           ),

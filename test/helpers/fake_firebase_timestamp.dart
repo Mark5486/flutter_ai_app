@@ -1,5 +1,3 @@
-
-
 class FakeFirestoreTimestamp {
   const FakeFirestoreTimestamp(this.value);
 

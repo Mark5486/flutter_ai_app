@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
@@ -9,6 +10,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RegisterView extends StatelessWidget {
   const RegisterView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const DarkSurface(child: _RegisterViewContent());
+  }
+}
+
+class _RegisterViewContent extends StatelessWidget {
+  const _RegisterViewContent();
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +43,11 @@ class RegisterView extends StatelessWidget {
       child: Scaffold(
         body: Container(
           decoration: const BoxDecoration(gradient: AppTheme.pageGradient),
-          child: SafeArea(
+          child: const SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: _GlassCard(child: const RegisterForm()),
+                padding: EdgeInsets.all(20),
+                child: _GlassCard(child: RegisterForm()),
               ),
             ),
           ),

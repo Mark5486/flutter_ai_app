@@ -2,6 +2,9 @@ import 'package:flutter_ai_app/core/di/attachment_locator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/chat/data/datasources/chat_local_data_source.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
 import '../../features/chat/data/repositories/chat_repository_impl.dart';
 
@@ -27,8 +30,15 @@ void setupChatDependencies() {
     ),
   );
 
+  getIt.registerLazySingleton<IChatLocalDataSource>(
+    () => ChatLocalDataSourceImpl(getIt<SharedPreferences>()),
+  );
+
   getIt.registerLazySingleton<IChatRepository>(
-    () => ChatRepositoryImpl(getIt<IChatRemoteDataSource>()),
+    () => ChatRepositoryImpl(
+      getIt<IChatRemoteDataSource>(),
+      localDataSource: getIt<IChatLocalDataSource>(),
+    ),
   );
 
   getIt.registerLazySingleton<SendMessageUseCase>(
@@ -75,8 +85,6 @@ void setupChatDependencies() {
   );
 
   getIt.registerFactory<ChatActorCubit>(
-    () => ChatActorCubit(
-      getIt<EditMessageUseCase>(),
-    ),
+    () => ChatActorCubit(getIt<EditMessageUseCase>()),
   );
 }

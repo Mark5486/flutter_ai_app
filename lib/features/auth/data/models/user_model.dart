@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import '../../domain/entities/user_entity.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class UserModel extends UserEntity {
   const UserModel({
@@ -31,7 +32,9 @@ class UserModel extends UserEntity {
     return UserModel(
       uid: user.uid,
       email: user.email ?? (user.isAnonymous ? 'guest@app.com' : ''),
-      displayName: user.displayName ?? (user.isAnonymous ? 'زائر' : null),
+      displayName:
+          user.displayName ??
+          (user.isAnonymous ? CurrentL10n.strings.guestName : null),
       photoUrl: user.photoURL,
       phoneNumber: user.phoneNumber,
       isEmailVerified: user.emailVerified,
@@ -42,24 +45,28 @@ class UserModel extends UserEntity {
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map, String uid) {
+    final createdAt = map['createdAt'] as int?;
+    final lastLoginAt = map['lastLoginAt'] as int?;
+    final providerName = map['provider'] as String?;
+
     return UserModel(
       uid: uid,
-      email: map['email'] ?? '',
-      displayName: map['displayName'],
-      photoUrl: map['photoUrl'],
-      phoneNumber: map['phoneNumber'],
-      isEmailVerified: map['isEmailVerified'] ?? false,
+      email: map['email'] as String? ?? '',
+      displayName: map['displayName'] as String?,
+      photoUrl: map['photoUrl'] as String?,
+      phoneNumber: map['phoneNumber'] as String?,
+      isEmailVerified: map['isEmailVerified'] as bool? ?? false,
       provider: AuthProvider.values.firstWhere(
-        (e) => e.name == map['provider'],
+        (e) => e.name == providerName,
         orElse: () => AuthProvider.email,
       ),
       createdAt:
-          map['createdAt'] != null
-              ? DateTime.fromMillisecondsSinceEpoch(map['createdAt'])
+          createdAt != null
+              ? DateTime.fromMillisecondsSinceEpoch(createdAt)
               : null,
       lastLoginAt:
-          map['lastLoginAt'] != null
-              ? DateTime.fromMillisecondsSinceEpoch(map['lastLoginAt'])
+          lastLoginAt != null
+              ? DateTime.fromMillisecondsSinceEpoch(lastLoginAt)
               : null,
     );
   }

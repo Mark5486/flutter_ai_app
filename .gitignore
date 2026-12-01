@@ -48,3 +48,11 @@ app.*.map.json
 !.env.example
 # Cloudflare Wrangler cache
 **/.wrangler/
+
+# Android signing and Firebase client config
+*.jks
+*.keystore
+key.properties
+**/android/key.properties
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

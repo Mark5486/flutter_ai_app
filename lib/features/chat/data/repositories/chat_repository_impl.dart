@@ -6,12 +6,14 @@ import '../../../attachment/domain/entity/attachment_entity.dart';
 import '../../domain/entities/chat_message.dart';
 import '../../domain/entities/chat_session.dart';
 import '../../domain/repositories/i_chat_repository.dart';
+import '../datasources/chat_local_data_source.dart';
 import '../datasources/chat_remote_data_source.dart';
 
 class ChatRepositoryImpl implements IChatRepository {
   final IChatRemoteDataSource remoteDataSource;
+  final IChatLocalDataSource? localDataSource;
 
-  ChatRepositoryImpl(this.remoteDataSource);
+  ChatRepositoryImpl(this.remoteDataSource, {this.localDataSource});
 
   @override
   Stream<Either<Failure, List<ChatSession>>> getChatSessions() async* {
@@ -39,16 +41,45 @@ class ChatRepositoryImpl implements IChatRepository {
     String chatId, {
     int limit = 30,
   }) async* {
+    final cached = await _readCache(chatId);
+
+    if (cached.isNotEmpty) {
+      yield Right(cached);
+    }
+
     try {
       await for (final models in remoteDataSource.getMessages(
         chatId,
         limit: limit,
       )) {
-        yield Right(models.map((model) => model.toEntity()).toList());
+        final messages = models.map((model) => model.toEntity()).toList();
+        await _writeCache(chatId, messages);
+        yield Right(messages);
       }
     } catch (e) {
-      yield Left(ServerFailure(e.toString()));
+      if (cached.isEmpty) {
+        yield Left(ServerFailure(e.toString()));
+      }
     }
+  }
+
+  Future<List<ChatMessage>> _readCache(String chatId) async {
+    final cache = localDataSource;
+    if (cache == null) {
+      return const [];
+    }
+
+    try {
+      return await cache.readMessages(chatId);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> _writeCache(String chatId, List<ChatMessage> messages) async {
+    try {
+      await localDataSource?.writeMessages(chatId, messages);
+    } catch (_) {}
   }
 
   @override

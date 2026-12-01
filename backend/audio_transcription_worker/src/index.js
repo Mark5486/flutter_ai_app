@@ -13,8 +13,6 @@ const GROQ_TRANSCRIPTION_URL =
   'https://api.groq.com/openai/v1/audio/transcriptions';
 const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
-// Secondary guard for /selftest. The audio worker has no FIREBASE_WEB_API_KEY.
-const SELFTEST_TOKEN = 'st-7k2m9vqx41';
 const SELFTEST_TIMEOUT_MS = 10000;
 
 let cachedJwks;
@@ -118,7 +116,11 @@ export default {
         url.pathname.slice('/selftest/'.length).trim(),
       );
       const t = url.searchParams.get('t') || pathToken;
-      if (t !== SELFTEST_TOKEN) {
+      if (
+        typeof env.SELFTEST_TOKEN !== 'string' ||
+        env.SELFTEST_TOKEN.length < 16 ||
+        t !== env.SELFTEST_TOKEN
+      ) {
         return json({ error: 'not found' }, 404, corsHeaders);
       }
       try {

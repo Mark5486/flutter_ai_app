@@ -11,9 +11,7 @@ class AttachmentRemoteDataSourceImpl implements IAttachmentRemoteDataSource {
 
   @override
   Future<AttachmentModel?> pickImage() async {
-    final files = await FilePicker.pickFiles(
-      type: FileType.image,
-    );
+    final files = await FilePicker.pickFiles(type: FileType.image);
 
     if (files.isEmpty) return null;
 

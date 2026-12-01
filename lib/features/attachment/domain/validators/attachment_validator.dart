@@ -1,3 +1,5 @@
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
+
 class AttachmentValidator {
   const AttachmentValidator._();
 
@@ -7,25 +9,25 @@ class AttachmentValidator {
     'image/webp',
   };
 
-  static const int maxImageSizeBytes = 5 * 1024 * 1024; 
+  static const int maxImageSizeBytes = 5 * 1024 * 1024;
 
   static void validateImage({
     required String mimeType,
     required int sizeBytes,
   }) {
     if (!allowedImageMimeTypes.contains(mimeType)) {
-      throw const AttachmentValidationException(
-        'صيغة الصورة غير مدعومة. المسموح: JPEG أو PNG أو WebP فقط.',
+      throw AttachmentValidationException(
+        CurrentL10n.strings.imageUnsupportedFormat,
       );
     }
 
     if (sizeBytes <= 0) {
-      throw const AttachmentValidationException('تعذر قراءة بيانات الصورة.');
+      throw AttachmentValidationException(CurrentL10n.strings.imageReadFailed);
     }
 
     if (sizeBytes > maxImageSizeBytes) {
-      throw const AttachmentValidationException(
-        'حجم الصورة أكبر من الحد المسموح (5 ميجابايت).',
+      throw AttachmentValidationException(
+        CurrentL10n.strings.imageTooLarge(maxImageSizeBytes ~/ (1024 * 1024)),
       );
     }
   }

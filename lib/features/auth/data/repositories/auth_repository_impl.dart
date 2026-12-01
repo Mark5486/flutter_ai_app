@@ -5,6 +5,7 @@ import 'package:flutter_ai_app/features/auth/data/datasources/auth_remote_data_s
 import 'package:flutter_ai_app/features/auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/failures/auth_failure.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class AuthRepositoryImpl implements IAuthRepository {
   final AuthRemoteDataSource _remoteDataSource;
@@ -35,7 +36,11 @@ class AuthRepositoryImpl implements IAuthRepository {
     } on FirebaseAuthException catch (e) {
       return Left(_handleFirebaseAuthException(e));
     } on FirebaseException catch (e) {
-      return Left(ServerAuthFailure(e.message ?? 'خطأ في الاتصال بالخادم'));
+      return Left(
+        ServerAuthFailure(
+          e.message ?? CurrentL10n.strings.authServerConnection,
+        ),
+      );
     } catch (e) {
       return Left(ServerAuthFailure(e.toString()));
     }
@@ -58,7 +63,11 @@ class AuthRepositoryImpl implements IAuthRepository {
     } on FirebaseAuthException catch (e) {
       return Left(_handleFirebaseAuthException(e));
     } on FirebaseException catch (e) {
-      return Left(ServerAuthFailure(e.message ?? 'خطأ في الاتصال بالخادم'));
+      return Left(
+        ServerAuthFailure(
+          e.message ?? CurrentL10n.strings.authServerConnection,
+        ),
+      );
     } catch (e) {
       return Left(ServerAuthFailure(e.toString()));
     }
@@ -79,7 +88,7 @@ class AuthRepositoryImpl implements IAuthRepository {
         return const Left(GoogleSignInCancelledFailure());
       }
       return Left(
-        ServerAuthFailure(e.message ?? 'خطأ في تسجيل الدخول بـ Google'),
+        ServerAuthFailure(e.message ?? CurrentL10n.strings.authGoogleError),
       );
     } on FirebaseAuthException catch (e) {
       return Left(_handleFirebaseAuthException(e));
@@ -124,7 +133,7 @@ class AuthRepositoryImpl implements IAuthRepository {
         return const NetworkAuthFailure();
       default:
         return ServerAuthFailure(
-          e.message ?? 'حدث خطأ في عملية تسجيل الدخول',
+          e.message ?? CurrentL10n.strings.authLoginProcessError,
           code: e.code,
         );
     }

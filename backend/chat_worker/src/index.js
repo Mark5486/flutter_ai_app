@@ -31,8 +31,6 @@ const MAX_IMAGE_BASE64_CHARS = 26e6;
 const SELFTEST_TIMEOUT_MS = 15e3;
 const EMPTY_REPLY_FALLBACK =
   "عذراً، لم أتمكن من توليد رد مناسبة لهذه الرسالة. جرّب صياغة أخرى من فضلك.";
-// Secondary guard for /selftest alongside FIREBASE_WEB_API_KEY.
-const SELFTEST_TOKEN = "st-7k2m9vqx41";
 
 // --- Web search settings -----------------------------------------------------
 // Datacenter IPs get bot-walled by DDG/Bing/Mojeek HTML search, so we use
@@ -965,8 +963,8 @@ export default {
       return json({ status: "ok", version: "v4.1" }, 200, corsHeaders);
     }
 
-    // Guarded diagnostic endpoint. No Firebase auth needed; a secret-ish token
-    // (or the Firebase web API key) is required. Reveals only statuses,
+    // Guarded diagnostic endpoint. Disabled unless the SELFTEST_TOKEN Worker
+    // secret (16+ chars) is set; the request must send exactly that value. Reveals only statuses,
     // Google error snippets and a key fingerprint — never the key itself.
     const isSelfTest =
       request.method === "GET" &&
@@ -977,10 +975,9 @@ export default {
       );
       const t = url.searchParams.get("t") || pathToken;
       const allowed =
-        (typeof env.FIREBASE_WEB_API_KEY === "string" &&
-          env.FIREBASE_WEB_API_KEY.length > 0 &&
-          t === env.FIREBASE_WEB_API_KEY) ||
-        t === SELFTEST_TOKEN;
+        typeof env.SELFTEST_TOKEN === "string" &&
+        env.SELFTEST_TOKEN.length >= 16 &&
+        t === env.SELFTEST_TOKEN;
       if (!allowed) {
         return json({ error: "not found" }, 404, corsHeaders);
       }

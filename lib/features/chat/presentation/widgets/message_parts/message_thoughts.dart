@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageThoughts extends StatefulWidget {
   const MessageThoughts({super.key, required this.thoughts});
@@ -33,7 +34,9 @@ class _MessageThoughtsState extends State<MessageThoughts> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  _expanded ? 'إخفاء التفكير' : 'كيف فكرت؟',
+                  _expanded
+                      ? context.l10n.hideThinking
+                      : context.l10n.howDidYouThink,
                   style: const TextStyle(
                     color: Color(0xFF9F7BFF),
                     fontSize: 12,

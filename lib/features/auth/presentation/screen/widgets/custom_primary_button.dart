@@ -19,9 +19,10 @@ class CustomPrimaryButton extends StatelessWidget {
       height: 54,
       decoration: BoxDecoration(
         gradient: isLoading ? null : AppTheme.primaryGradient,
-        color: isLoading
-            ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
-            : null,
+        color:
+            isLoading
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
+                : null,
         borderRadius: BorderRadius.circular(16),
         boxShadow: isLoading ? null : AppTheme.softGlow,
       ),

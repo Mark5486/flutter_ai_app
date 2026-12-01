@@ -30,10 +30,7 @@ class MessageImage extends StatelessWidget {
       );
     }
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: image,
-    );
+    return ClipRRect(borderRadius: BorderRadius.circular(12), child: image);
   }
 
   Widget _decodeDataUrl() {

@@ -4,6 +4,7 @@ import '../../../../core/errors/failures.dart';
 import '../../../attachment/domain/entity/attachment_entity.dart';
 import '../../../audio/domain/entity/audio_entity.dart';
 import '../repositories/i_chat_repository.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class SendMessageUseCase {
   final IChatRepository repository;
@@ -19,11 +20,11 @@ class SendMessageUseCase {
     bool thinking = false,
   }) async {
     if (chatId.isEmpty) {
-      return Left(ServerFailure('معرف المحادثة غير صالح'));
+      return Left(ServerFailure(CurrentL10n.strings.invalidChatId));
     }
 
     if (text.trim().isEmpty && attachment == null && audio == null) {
-      return Left(ServerFailure('لا يمكن إرسال رسالة فارغة'));
+      return Left(ServerFailure(CurrentL10n.strings.cannotSendEmpty));
     }
 
     return await repository.sendMessage(

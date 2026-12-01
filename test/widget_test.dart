@@ -4,7 +4,10 @@ import 'package:flutter_ai_app/core/services/routing_service.dart';
 import 'package:flutter_ai_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/main.dart';
+import 'package:flutter_ai_app/features/settings/data/repositories/settings_repository.dart';
+import 'package:flutter_ai_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeRoutingService implements RoutingService {
   @override
@@ -47,9 +50,16 @@ void main() {
   setUp(() async {
     await getIt.reset();
 
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+
     getIt.registerLazySingleton<RoutingService>(() => FakeRoutingService());
 
     getIt.registerFactory<AuthCubit>(() => AuthCubit(FakeAuthRepository()));
+
+    getIt.registerLazySingleton<SettingsCubit>(
+      () => SettingsCubit(SettingsRepository(preferences)),
+    );
   });
 
   tearDown(() async {

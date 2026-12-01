@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'exceptions.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 mixin FirebaseErrorHandler {
   Exception handleFirebaseException(Object error) {
@@ -14,37 +15,35 @@ mixin FirebaseErrorHandler {
   AuthenticationException _handleAuthException(FirebaseAuthException error) {
     switch (error.code) {
       case 'invalid-email':
-        return const AuthenticationException('البريد الإلكتروني غير صحيح');
+        return AuthenticationException(CurrentL10n.strings.authInvalidEmail);
 
       case 'user-disabled':
-        return const AuthenticationException('تم تعطيل هذا الحساب');
+        return AuthenticationException(CurrentL10n.strings.authUserDisabled);
 
       case 'user-not-found':
-        return const AuthenticationException('المستخدم غير موجود');
+        return AuthenticationException(CurrentL10n.strings.authUserNotFound);
 
       case 'wrong-password':
       case 'invalid-credential':
-        return const AuthenticationException(
-          'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+        return AuthenticationException(
+          CurrentL10n.strings.authWrongCredentials,
         );
 
       case 'email-already-in-use':
-        return const AuthenticationException('البريد الإلكتروني مستخدم بالفعل');
+        return AuthenticationException(CurrentL10n.strings.authEmailInUse);
 
       case 'weak-password':
-        return const AuthenticationException('كلمة المرور ضعيفة');
+        return AuthenticationException(CurrentL10n.strings.authWeakPassword);
 
       case 'too-many-requests':
-        return const AuthenticationException(
-          'تم إجراء محاولات كثيرة، حاول مرة أخرى لاحقًا',
-        );
+        return AuthenticationException(CurrentL10n.strings.authTooManyRequests);
 
       case 'network-request-failed':
-        return const AuthenticationException('تحقق من اتصال الإنترنت');
+        return AuthenticationException(CurrentL10n.strings.authCheckConnection);
 
       default:
         return AuthenticationException(
-          error.message ?? 'حدث خطأ أثناء المصادقة',
+          error.message ?? CurrentL10n.strings.authGenericError,
         );
     }
   }

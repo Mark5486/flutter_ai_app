@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/errors/failures.dart';
 import '../../../attachment/domain/entity/attachment_entity.dart';
 import '../../../audio/domain/entity/audio_entity.dart';
 import '../../domain/entities/chat_message.dart';
@@ -34,7 +36,7 @@ class ChatCubit extends Cubit<ChatState> {
   final RetryMessageUseCase _retryMessageUseCase;
 
   String activeChatId;
-  StreamSubscription? _messagesSubscription;
+  StreamSubscription<Either<Failure, List<ChatMessage>>>? _messagesSubscription;
 
   bool _isSending = false;
   bool get isSending => _isSending;
@@ -91,12 +93,12 @@ class ChatCubit extends Cubit<ChatState> {
               chatId: activeChatId,
               hasMore:
                   previousState is ChatSuccess
-                  ? previousState.hasMore
-                  : liveMessages.length >= _pageSize,
+                      ? previousState.hasMore
+                      : liveMessages.length >= _pageSize,
               isLoadingMore:
                   previousState is ChatSuccess
-                  ? previousState.isLoadingMore
-                  : false,
+                      ? previousState.isLoadingMore
+                      : false,
               isSending: _isSending,
             ),
           );

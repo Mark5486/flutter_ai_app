@@ -8,6 +8,7 @@ import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/custom_
 import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/custom_text_field.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ai_app/core/utils/validators.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -48,33 +49,29 @@ class _LoginFormState extends State<LoginForm> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const AuthHeader(
-                title: 'مرحباً بك مجدداً',
-                subtitle: 'سجل دخولك لمتابعة استخدام المساعد الذكي',
+              AuthHeader(
+                title: context.l10n.welcomeBack,
+                subtitle: context.l10n.loginSubtitle,
               ),
               const SizedBox(height: 36),
               CustomTextField(
                 controller: _emailController,
-                label: 'البريد الإلكتروني',
+                label: context.l10n.email,
                 prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
-                validator: Validators.email,
+                validator: (value) => Validators.email(value, context.l10n),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _passwordController,
-                label: 'كلمة المرور',
+                label: context.l10n.password,
                 prefixIcon: Icons.lock_outline,
                 isPassword: true,
-                validator:
-                    (value) => Validators.required(
-                      value,
-                      message: 'كلمة المرور مطلوبة',
-                    ),
+                validator: (value) => Validators.required(value, context.l10n),
               ),
               const SizedBox(height: 28),
               CustomPrimaryButton(
-                text: 'تسجيل الدخول',
+                text: context.l10n.login,
                 isLoading: isLoading,
                 onPressed: _onLoginPressed,
               ),
@@ -85,7 +82,7 @@ class _LoginFormState extends State<LoginForm> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
-                      'أو',
+                      context.l10n.orDivider,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
                         fontSize: 13,
@@ -97,7 +94,7 @@ class _LoginFormState extends State<LoginForm> {
               ),
               const SizedBox(height: 18),
               CustomSocialButton(
-                label: 'تسجيل بواسطة Google',
+                label: context.l10n.continueWithGoogle,
                 icon: Icons.g_mobiledata,
                 isLoading: isLoading,
                 onPressed: () => context.read<AuthCubit>().signInWithGoogle(),
@@ -109,15 +106,15 @@ class _LoginFormState extends State<LoginForm> {
                 },
                 child: Text.rich(
                   TextSpan(
-                    text: 'ليس لديك حساب؟ ',
+                    text: context.l10n.noAccount,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                     ),
-                    children: const [
+                    children: [
                       TextSpan(
-                        text: 'أنشئ حساباً الآن',
-                        style: TextStyle(
+                        text: context.l10n.createAccountNow,
+                        style: const TextStyle(
                           color: Color(0xFF9F7BFF),
                           fontWeight: FontWeight.w700,
                         ),

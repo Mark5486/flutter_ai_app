@@ -6,6 +6,8 @@ import 'package:flutter_ai_app/features/auth/presentation/screen/views/home_view
 import 'package:flutter_ai_app/features/auth/presentation/screen/views/login_view.dart';
 import 'package:flutter_ai_app/features/auth/presentation/screen/views/register_view.dart';
 import 'package:flutter_ai_app/features/chat/presentation/pages/chat_page.dart';
+import 'package:flutter_ai_app/features/settings/presentation/pages/settings_page.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -42,6 +44,12 @@ class AppRouter {
           settings: settings,
         );
 
+      case AppRoutes.settings:
+        return MaterialPageRoute(
+          builder: (_) => const SettingsPage(),
+          settings: settings,
+        );
+
       case AppRoutes.attachment:
         return MaterialPageRoute(
           builder: (_) => const AttachmentScreen(),
@@ -51,8 +59,9 @@ class AppRouter {
       default:
         return MaterialPageRoute(
           builder:
-              (_) =>
-                  const Scaffold(body: Center(child: Text('Page not found'))),
+              (context) => Scaffold(
+                body: Center(child: Text(context.l10n.pageNotFound)),
+              ),
           settings: settings,
         );
     }

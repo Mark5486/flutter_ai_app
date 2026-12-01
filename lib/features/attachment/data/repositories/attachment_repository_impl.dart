@@ -18,8 +18,7 @@ class AttachmentRepositoryImpl implements IAttachmentRepository {
 
       return Right(model?.toEntity());
     } on AttachmentValidationException catch (e) {
-      
-      return Left((ServerFailure(e.toString())));
+      return Left(ServerFailure(e.toString()));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

@@ -17,9 +17,7 @@ void main() {
   });
 
   ChatActorCubit buildCubit() {
-    final cubit = ChatActorCubit(
-      EditMessageUseCase(repository),
-    );
+    final cubit = ChatActorCubit(EditMessageUseCase(repository));
     addTearDown(cubit.close);
     return cubit;
   }
@@ -29,51 +27,57 @@ void main() {
       blocTest<ChatActorCubit, ChatActorState>(
         'emits [Loading, EditSuccess] when the edit succeeds',
         setUp: () {
-          when(() => repository.editMessage('chat-1', 'msg-1', 'النص الجديد'))
-              .thenAnswer((_) async => const Right(null));
+          when(
+            () => repository.editMessage('chat-1', 'msg-1', 'النص الجديد'),
+          ).thenAnswer((_) async => const Right(null));
         },
         build: buildCubit,
-        act: (cubit) => cubit.editMessage(
-          chatId: 'chat-1',
-          messageId: 'msg-1',
-          newText: 'النص الجديد',
-        ),
-        expect: () => const [
-          ChatActorLoading(),
-          ChatActorEditSuccess('msg-1'),
-        ],
+        act:
+            (cubit) => cubit.editMessage(
+              chatId: 'chat-1',
+              messageId: 'msg-1',
+              newText: 'النص الجديد',
+            ),
+        expect: () => const [ChatActorLoading(), ChatActorEditSuccess('msg-1')],
       );
 
       blocTest<ChatActorCubit, ChatActorState>(
         'emits [Loading, Error] when the repository rejects the edit',
         setUp: () {
-          when(() => repository.editMessage('chat-1', 'msg-1', 'نص'))
-              .thenAnswer((_) async => const Left(ServerFailure('مفيش صلاحية للتعديل')));
+          when(
+            () => repository.editMessage('chat-1', 'msg-1', 'نص'),
+          ).thenAnswer(
+            (_) async => const Left(ServerFailure('مفيش صلاحية للتعديل')),
+          );
         },
         build: buildCubit,
-        act: (cubit) => cubit.editMessage(
-          chatId: 'chat-1',
-          messageId: 'msg-1',
-          newText: 'نص',
-        ),
-        expect: () => const [
-          ChatActorLoading(),
-          ChatActorError('مفيش صلاحية للتعديل'),
-        ],
+        act:
+            (cubit) => cubit.editMessage(
+              chatId: 'chat-1',
+              messageId: 'msg-1',
+              newText: 'نص',
+            ),
+        expect:
+            () => const [
+              ChatActorLoading(),
+              ChatActorError('مفيش صلاحية للتعديل'),
+            ],
       );
 
       blocTest<ChatActorCubit, ChatActorState>(
         'validates the input inside the use case without touching the repository',
         build: buildCubit,
-        act: (cubit) => cubit.editMessage(
-          chatId: 'chat-1',
-          messageId: 'msg-1',
-          newText: '   ',
-        ),
-        expect: () => const [
-          ChatActorLoading(),
-          ChatActorError('لا يمكن حفظ رسالة فارغة'),
-        ],
+        act:
+            (cubit) => cubit.editMessage(
+              chatId: 'chat-1',
+              messageId: 'msg-1',
+              newText: '   ',
+            ),
+        expect:
+            () => const [
+              ChatActorLoading(),
+              ChatActorError('لا يمكن حفظ رسالة فارغة'),
+            ],
         verify: (_) {
           verifyNever(() => repository.editMessage(any(), any(), any()));
         },
@@ -82,15 +86,17 @@ void main() {
       blocTest<ChatActorCubit, ChatActorState>(
         'validates the ids inside the use case the same way',
         build: buildCubit,
-        act: (cubit) => cubit.editMessage(
-          chatId: '',
-          messageId: 'msg-1',
-          newText: 'نص سليم',
-        ),
-        expect: () => const [
-          ChatActorLoading(),
-          ChatActorError('بيانات التعديل غير صالحة'),
-        ],
+        act:
+            (cubit) => cubit.editMessage(
+              chatId: '',
+              messageId: 'msg-1',
+              newText: 'نص سليم',
+            ),
+        expect:
+            () => const [
+              ChatActorLoading(),
+              ChatActorError('بيانات التعديل غير صالحة'),
+            ],
         verify: (_) {
           verifyNever(() => repository.editMessage(any(), any(), any()));
         },

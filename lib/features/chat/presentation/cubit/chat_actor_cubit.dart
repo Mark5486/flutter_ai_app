@@ -5,14 +5,14 @@ import 'chat_actor_state.dart';
 class ChatActorCubit extends Cubit<ChatActorState> {
   final EditMessageUseCase _editMessageUseCase;
 
-  ChatActorCubit(this._editMessageUseCase) : super(ChatActorInitial());
+  ChatActorCubit(this._editMessageUseCase) : super(const ChatActorInitial());
 
   Future<void> editMessage({
     required String chatId,
     required String messageId,
     required String newText,
   }) async {
-    emit(ChatActorLoading());
+    emit(const ChatActorLoading());
 
     final result = await _editMessageUseCase(
       chatId: chatId,

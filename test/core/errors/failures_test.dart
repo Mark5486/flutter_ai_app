@@ -8,16 +8,27 @@ void main() {
     });
 
     test('ServerFailure accepts a custom message', () {
-      expect(const ServerFailure('السيرفر واقع حاليًا').message, 'السيرفر واقع حاليًا');
+      expect(
+        const ServerFailure('السيرفر واقع حاليًا').message,
+        'السيرفر واقع حاليًا',
+      );
     });
 
     test('two failures of the same type and message are equal', () {
-      expect(const ServerFailure('نفس الخطأ'), const ServerFailure('نفس الخطأ'));
+      expect(
+        const ServerFailure('نفس الخطأ'),
+        const ServerFailure('نفس الخطأ'),
+      );
     });
 
-    test('failures of different types are never equal even with same message', () {
-
-      expect(const ServerFailure('نفس الرسالة'), isNot(const NetworkFailure('نفس الرسالة')));
-    });
+    test(
+      'failures of different types are never equal even with same message',
+      () {
+        expect(
+          const ServerFailure('نفس الرسالة'),
+          isNot(const NetworkFailure('نفس الرسالة')),
+        );
+      },
+    );
   });
 }

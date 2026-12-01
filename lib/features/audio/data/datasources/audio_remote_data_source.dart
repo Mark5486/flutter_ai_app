@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 import 'package:flutter_ai_app/features/audio/data/models/audio_models.dart';
 import 'package:flutter_ai_app/features/audio/domain/entity/audio_entity.dart';
 import 'package:http/http.dart' as http;
@@ -24,10 +25,8 @@ abstract class IAudioRemoteDataSource {
 }
 
 class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
-  AudioRemoteDataSourceImpl(
-    this._audioRecorder, {
-    FirebaseAuth? auth,
-  }) : _auth = auth ?? FirebaseAuth.instance;
+  AudioRemoteDataSourceImpl(this._audioRecorder, {FirebaseAuth? auth})
+    : _auth = auth ?? FirebaseAuth.instance;
 
   static const int _maxStorableBytes = 600 * 1024;
 
@@ -41,7 +40,7 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
   @override
   Future<void> startRecording() async {
     if (_recordingPath != null) {
-      throw StateError('يوجد تسجيل قيد التشغيل بالفعل.');
+      throw StateError(CurrentL10n.strings.audioAlreadyRecording);
     }
 
     final hasPermission = await _audioRecorder.hasPermission();
@@ -50,7 +49,7 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
       throw Exception('Microphone permission denied');
     }
 
-    final encoder = kIsWeb ? AudioEncoder.opus : AudioEncoder.aacLc;
+    const encoder = kIsWeb ? AudioEncoder.opus : AudioEncoder.aacLc;
     _recordingMimeType = kIsWeb ? 'audio/webm' : 'audio/mp4';
     _recordingExtension = kIsWeb ? 'webm' : 'm4a';
     final fileName =
@@ -60,9 +59,8 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
     _recordingPath = path;
 
     try {
-
       await _audioRecorder.start(
-        RecordConfig(
+        const RecordConfig(
           encoder: encoder,
           bitRate: 48000,
           sampleRate: 22050,
@@ -79,7 +77,7 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
   @override
   Future<Uint8List> stopRecording() async {
     if (_recordingPath == null) {
-      throw StateError('لا يوجد تسجيل لإيقافه.');
+      throw StateError(CurrentL10n.strings.audioNoRecording);
     }
 
     final path = await _audioRecorder.stop();
@@ -95,7 +93,7 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
       httpClient: http.Client(),
     );
     if (bytes.length > 20 * 1024 * 1024) {
-      throw StateError('حجم التسجيل أكبر من الحد المسموح (20 ميجابايت).');
+      throw StateError(CurrentL10n.strings.audioTooLarge);
     }
     return bytes;
   }
@@ -112,16 +110,15 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
 
   @override
   Future<AudioModel> uploadAudio(Uint8List bytes) async {
-    if (bytes.isEmpty) throw ArgumentError('لا يمكن رفع تسجيل فارغ.');
+    if (bytes.isEmpty) {
+      throw ArgumentError(CurrentL10n.strings.audioEmptyUpload);
+    }
     if (bytes.length > _maxStorableBytes) {
-      throw StateError(
-        'التسجيل أطول من الحد المسموح (حوالي دقيقة ونصف). '
-        'سجّل رسالة صوتية أقصر.',
-      );
+      throw StateError(CurrentL10n.strings.audioTooLong);
     }
 
     final user = _auth.currentUser;
-    if (user == null) throw StateError('يجب تسجيل الدخول لرفع التسجيل.');
+    if (user == null) throw StateError(CurrentL10n.strings.audioLoginToUpload);
 
     final id = DateTime.now().microsecondsSinceEpoch.toString();
     final dataUrl = 'data:$_recordingMimeType;base64,${base64Encode(bytes)}';

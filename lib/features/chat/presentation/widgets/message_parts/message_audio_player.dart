@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageAudioPlayer extends StatefulWidget {
   const MessageAudioPlayer({super.key, required this.audioUrl});
@@ -23,10 +24,10 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
   double _speed = 1.0;
   bool _hasError = false;
 
-  StreamSubscription? _stateSubscription;
-  StreamSubscription? _positionSubscription;
-  StreamSubscription? _durationSubscription;
-  StreamSubscription? _completeSubscription;
+  StreamSubscription<PlayerState>? _stateSubscription;
+  StreamSubscription<Duration>? _positionSubscription;
+  StreamSubscription<Duration>? _durationSubscription;
+  StreamSubscription<void>? _completeSubscription;
 
   @override
   void initState() {
@@ -126,9 +127,9 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('تعذّر تشغيل هذه الرسالة الصوتية.'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(context.l10n.audioPlayFailed),
+          duration: const Duration(seconds: 2),
         ),
       );
   }
@@ -182,8 +183,8 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
               Expanded(
                 child: Text(
                   _hasError
-                      ? 'رسالة صوتية (تعذّر التشغيل)'
-                      : 'رسالة صوتية',
+                      ? context.l10n.voiceMessageUnplayable
+                      : context.l10n.voiceMessage,
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ),
@@ -215,9 +216,7 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 3,
-                thumbShape: const RoundSliderThumbShape(
-                  enabledThumbRadius: 6,
-                ),
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
                 activeTrackColor: const Color(0xFF9F7BFF),
                 inactiveTrackColor: Colors.white.withValues(alpha: 0.15),
@@ -226,9 +225,9 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
               child: Slider(
                 value: _sliderValue ?? 0,
                 onChanged:
-                    _duration == Duration.zero ? null : (value) => _seekTo(
-                      value * _duration.inMilliseconds,
-                    ),
+                    _duration == Duration.zero
+                        ? null
+                        : (value) => _seekTo(value * _duration.inMilliseconds),
               ),
             ),
             Padding(
@@ -238,17 +237,11 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                 children: [
                   Text(
                     _formatDuration(_position),
-                    style: const TextStyle(
-                      color: Colors.white54,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.white54, fontSize: 11),
                   ),
                   Text(
                     _formatDuration(_duration),
-                    style: const TextStyle(
-                      color: Colors.white54,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.white54, fontSize: 11),
                   ),
                 ],
               ),

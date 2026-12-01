@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../domain/entities/chat_session.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class ChatSessionModel extends ChatSession {
   const ChatSessionModel({
@@ -17,7 +18,7 @@ class ChatSessionModel extends ChatSession {
 
     return ChatSessionModel(
       id: document.id,
-      title: data['title'] as String? ?? 'محادثة جديدة',
+      title: data['title'] as String? ?? CurrentL10n.strings.newChat,
       createdAt: _toDateTime(data['createdAt']),
       updatedAt: _toDateTime(data['updatedAt']),
     );

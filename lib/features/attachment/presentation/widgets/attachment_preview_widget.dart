@@ -37,11 +37,11 @@ class AttachmentPreviewBar extends StatelessWidget {
             Container(
               width: 50,
               height: 50,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.blueAccent,
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
-              child: Icon(Icons.picture_as_pdf, color: Colors.white),
+              child: const Icon(Icons.picture_as_pdf, color: Colors.white),
             ),
           const SizedBox(width: 12),
           Expanded(

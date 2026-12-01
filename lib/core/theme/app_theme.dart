@@ -22,30 +22,69 @@ class AppTheme {
   );
 
   static const List<BoxShadow> glow = [
-    BoxShadow(
-      color: Color(0x599F7BFF),
-      blurRadius: 24,
-      offset: Offset(0, 8),
-    ),
+    BoxShadow(color: Color(0x599F7BFF), blurRadius: 24, offset: Offset(0, 8)),
   ];
 
   static const List<BoxShadow> softGlow = [
-    BoxShadow(
-      color: Color(0x2E9F7BFF),
-      blurRadius: 18,
-      offset: Offset(0, 6),
-    ),
+    BoxShadow(color: Color(0x2E9F7BFF), blurRadius: 18, offset: Offset(0, 6)),
   ];
+
+  static ThemeData light() {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: primaryDeep,
+      brightness: Brightness.light,
+    ).copyWith(primary: primaryDeep, surface: const Color(0xFFF4F1FF));
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: const Color(0xFFFAF8FF),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: false,
+        foregroundColor: Color(0xFF1B1730),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: const Color(0xFF1B1730),
+        contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFFF0ECFF),
+        hintStyle: TextStyle(color: Colors.black.withValues(alpha: 0.35)),
+        labelStyle: TextStyle(color: Colors.black.withValues(alpha: 0.65)),
+        iconColor: primaryDeep,
+        prefixIconColor: Colors.black.withValues(alpha: 0.45),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: primaryDeep, width: 1.6),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: primaryDeep,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      dividerTheme: DividerThemeData(
+        color: Colors.black.withValues(alpha: 0.08),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: primaryDeep,
+      ),
+    );
+  }
 
   static ThemeData dark() {
     final scheme = ColorScheme.fromSeed(
       seedColor: primaryDeep,
       brightness: Brightness.dark,
-    ).copyWith(
-      primary: primary,
-      surface: surface,
-      error: danger,
-    );
+    ).copyWith(primary: primary, surface: surface, error: danger);
 
     return ThemeData(
       useMaterial3: true,
@@ -76,7 +115,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: primary, width: 1.6),
+          borderSide: const BorderSide(color: primary, width: 1.6),
         ),
       ),
       listTileTheme: ListTileThemeData(
@@ -86,9 +125,7 @@ class AppTheme {
       dividerTheme: DividerThemeData(
         color: Colors.white.withValues(alpha: 0.08),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: primary,
-      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: primary),
     );
   }
 }

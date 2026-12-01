@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 abstract interface class IAudioTranscriptionRemoteDataSource {
   Future<String> transcribe(Uint8List bytes);
@@ -25,15 +26,17 @@ class AudioTranscriptionRemoteDataSourceImpl
   @override
   Future<String> transcribe(Uint8List bytes) async {
     if (_baseUrl.trim().isEmpty) {
-      throw StateError('لم يتم إعداد رابط خدمة تفريغ الصوت بعد.');
+      throw StateError(CurrentL10n.strings.transcribeNotConfigured);
     }
 
     final user = _auth.currentUser;
-    if (user == null) throw StateError('يجب تسجيل الدخول لتفريغ الصوت.');
+    if (user == null) {
+      throw StateError(CurrentL10n.strings.transcribeLoginRequired);
+    }
 
     final idToken = await user.getIdToken();
     if (idToken == null || idToken.isEmpty) {
-      throw StateError('تعذر التحقق من جلسة تسجيل الدخول.');
+      throw StateError(CurrentL10n.strings.sessionVerifyFailed);
     }
 
     final uri = Uri.parse(_baseUrl).resolve('/transcribe');
@@ -54,7 +57,7 @@ class AudioTranscriptionRemoteDataSourceImpl
     final response = await http.Response.fromStream(streamedResponse);
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      String message = 'فشل تفريغ التسجيل الصوتي.';
+      String message = CurrentL10n.strings.transcribeFailed;
       try {
         final decoded = jsonDecode(response.body);
         if (decoded is Map<String, dynamic> && decoded['error'] is String) {
@@ -66,11 +69,11 @@ class AudioTranscriptionRemoteDataSourceImpl
 
     final decoded = jsonDecode(response.body);
     if (decoded is! Map<String, dynamic> || decoded['text'] is! String) {
-      throw const FormatException('استجابة تفريغ الصوت غير صالحة.');
+      throw FormatException(CurrentL10n.strings.transcribeInvalidResponse);
     }
 
     final text = (decoded['text'] as String).trim();
-    if (text.isEmpty) throw StateError('لم يتم التعرف على كلام في التسجيل.');
+    if (text.isEmpty) throw StateError(CurrentL10n.strings.transcribeNoSpeech);
     return text;
   }
 }

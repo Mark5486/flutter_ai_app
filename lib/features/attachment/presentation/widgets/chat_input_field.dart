@@ -8,6 +8,7 @@ import '../../../audio/presentation/cubit/audio_state.dart';
 import '../cubit/attachment_cubit.dart';
 import '../cubit/attachment_state.dart';
 import 'attachment_preview_widget.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class ChatInputField extends StatefulWidget {
   const ChatInputField({super.key, required this.onSendMessage});
@@ -122,19 +123,19 @@ class _ChatInputFieldState extends State<ChatInputField> {
                           onPressed:
                               () => context.read<AudioCubit>().uploadAudio(),
                           icon: const Icon(Icons.cloud_upload_outlined),
-                          label: const Text('رفع التسجيل'),
+                          label: Text(context.l10n.uploadRecording),
                         ),
                       ),
                     ),
                   if (audioState is AudioUploading)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 4,
                       ),
                       child: Align(
                         alignment: Alignment.centerRight,
-                        child: Text('جارٍ تفريغ التسجيل الصوتي ورفعه...'),
+                        child: Text(context.l10n.transcribingRecording),
                       ),
                     ),
                   if (audioState is AudioReady)
@@ -150,7 +151,7 @@ class _ChatInputFieldState extends State<ChatInputField> {
                             onPressed:
                                 () => context.read<AudioCubit>().resetAudio(),
                             icon: const Icon(Icons.close),
-                            label: const Text('حذف التسجيل الصوتي'),
+                            label: Text(context.l10n.deleteRecording),
                           ),
                           Text(
                             audioState.transcript,
@@ -191,17 +192,17 @@ class _ChatInputFieldState extends State<ChatInputField> {
                       border: Border.all(
                         color:
                             _focusNode.hasFocus
-                                ? const Color(0xFF9F7BFF).withValues(
-                                  alpha: 0.65,
-                                )
+                                ? const Color(
+                                  0xFF9F7BFF,
+                                ).withValues(alpha: 0.65)
                                 : Colors.white.withValues(alpha: 0.08),
                       ),
                       boxShadow: [
                         if (_focusNode.hasFocus)
                           BoxShadow(
-                            color: const Color(0xFF9F7BFF).withValues(
-                              alpha: 0.25,
-                            ),
+                            color: const Color(
+                              0xFF9F7BFF,
+                            ).withValues(alpha: 0.25),
                             blurRadius: 20,
                             offset: const Offset(0, 6),
                           ),
@@ -212,8 +213,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                         IconButton(
                           tooltip:
                               _webSearchEnabled
-                                  ? 'البحث في الإنترنت (مفعّل)'
-                                  : 'البحث في الإنترنت',
+                                  ? context.l10n.webSearchOn
+                                  : context.l10n.webSearchOff,
                           onPressed: () {
                             setState(() {
                               _webSearchEnabled = !_webSearchEnabled;
@@ -227,8 +228,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                         IconButton(
                           tooltip:
                               _thinkingEnabled
-                                  ? 'وضع التفكير العميق (مفعّل)'
-                                  : 'وضع التفكير العميق',
+                                  ? context.l10n.deepThinkOn
+                                  : context.l10n.deepThinkOff,
                           onPressed: () {
                             setState(() {
                               _thinkingEnabled = !_thinkingEnabled;
@@ -252,7 +253,7 @@ class _ChatInputFieldState extends State<ChatInputField> {
                                     ),
                                   )
                                   : const Icon(Icons.image_outlined),
-                          tooltip: 'إرفاق صورة',
+                          tooltip: context.l10n.attachImage,
                           onPressed:
                               attachmentState is AttachmentPicking
                                   ? null
@@ -264,8 +265,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                         IconButton(
                           tooltip:
                               audioState is AudioRecording
-                                  ? 'إيقاف التسجيل'
-                                  : 'تسجيل رسالة صوتية',
+                                  ? context.l10n.stopRecording
+                                  : context.l10n.startRecording,
                           onPressed:
                               audioState is AudioRecording
                                   ? () =>
@@ -289,8 +290,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                             focusNode: _focusNode,
                             style: const TextStyle(color: Colors.white),
                             cursorColor: const Color(0xFF9F7BFF),
-                            decoration: const InputDecoration(
-                              hintText: 'اكتب رسالتك هنا...',
+                            decoration: InputDecoration(
+                              hintText: context.l10n.inputHint,
                               border: InputBorder.none,
                               filled: false,
                             ),
@@ -317,7 +318,7 @@ class _ChatInputFieldState extends State<ChatInputField> {
                               Icons.send_rounded,
                               color: Colors.white,
                             ),
-                            tooltip: 'إرسال',
+                            tooltip: context.l10n.send,
                             onPressed: () => _send(context),
                           ),
                         ),

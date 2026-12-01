@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../domain/entities/message_source.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
+import 'package:flutter_ai_app/l10n/gen/app_localizations.dart';
 
 class MessageSources extends StatelessWidget {
   const MessageSources({super.key, required this.sources});
@@ -9,13 +11,13 @@ class MessageSources extends StatelessWidget {
   final List<MessageSource> sources;
 
   Future<void> _openSource(BuildContext context, String url) async {
+    final l10n = context.l10n;
     final uri = Uri.tryParse(url);
     if (uri == null) {
-      _showOpenError(ScaffoldMessenger.of(context));
+      _showOpenError(ScaffoldMessenger.of(context), l10n);
       return;
     }
 
-    
     final messenger = ScaffoldMessenger.of(context);
 
     try {
@@ -24,19 +26,19 @@ class MessageSources extends StatelessWidget {
         mode: LaunchMode.externalApplication,
       );
 
-      if (!launched) _showOpenError(messenger);
+      if (!launched) _showOpenError(messenger, l10n);
     } catch (_) {
-      _showOpenError(messenger);
+      _showOpenError(messenger, l10n);
     }
   }
 
-  void _showOpenError(ScaffoldMessengerState messenger) {
+  void _showOpenError(ScaffoldMessengerState messenger, AppLocalizations l10n) {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('تعذّر فتح المصدر.'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(l10n.sourceOpenFailed),
+          duration: const Duration(seconds: 2),
         ),
       );
   }
@@ -49,18 +51,18 @@ class MessageSources extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Row(
+          Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
+              const Icon(
                 Icons.travel_explore,
                 size: 14,
                 color: Color(0xFF00D4A0),
               ),
-              SizedBox(width: 4),
+              const SizedBox(width: 4),
               Text(
-                'المصادر:',
-                style: TextStyle(
+                context.l10n.sources,
+                style: const TextStyle(
                   color: Color(0xFF00D4A0),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -72,9 +74,10 @@ class MessageSources extends StatelessWidget {
           Wrap(
             spacing: 6,
             runSpacing: 6,
-            children: sources
-                .map((source) => _buildSourceChip(context, source))
-                .toList(),
+            children:
+                sources
+                    .map((source) => _buildSourceChip(context, source))
+                    .toList(),
           ),
         ],
       ),
@@ -100,21 +103,14 @@ class MessageSources extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.link,
-              size: 12,
-              color: Color(0xFF00D4A0),
-            ),
+            const Icon(Icons.link, size: 12, color: Color(0xFF00D4A0)),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
                 host.isNotEmpty ? host : source.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Color(0xFF7EE7CD),
-                  fontSize: 11,
-                ),
+                style: const TextStyle(color: Color(0xFF7EE7CD), fontSize: 11),
               ),
             ),
           ],

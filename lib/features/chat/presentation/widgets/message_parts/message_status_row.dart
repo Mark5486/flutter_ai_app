@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/entities/chat_message.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageStatusRow extends StatelessWidget {
   const MessageStatusRow({
@@ -18,10 +19,10 @@ class MessageStatusRow extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (status) {
       case MessageStatus.sending:
-        return const Row(
+        return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               width: 12,
               height: 12,
               child: CircularProgressIndicator(
@@ -29,10 +30,10 @@ class MessageStatusRow extends StatelessWidget {
                 color: Colors.white70,
               ),
             ),
-            SizedBox(width: 6),
+            const SizedBox(width: 6),
             Text(
-              'جارٍ الإرسال',
-              style: TextStyle(color: Colors.white70, fontSize: 11),
+              context.l10n.sending,
+              style: const TextStyle(color: Colors.white70, fontSize: 11),
             ),
           ],
         );
@@ -43,17 +44,17 @@ class MessageStatusRow extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, color: Colors.white, size: 15),
             const SizedBox(width: 4),
-            const Text(
-              'فشل الإرسال',
-              style: TextStyle(color: Colors.white, fontSize: 11),
+            Text(
+              context.l10n.sendFailed,
+              style: const TextStyle(color: Colors.white, fontSize: 11),
             ),
             if (onRetry != null) ...[
               const SizedBox(width: 8),
               InkWell(
                 onTap: onRetry,
-                child: const Text(
-                  'إعادة المحاولة',
-                  style: TextStyle(
+                child: Text(
+                  context.l10n.retry,
+                  style: const TextStyle(
                     color: Colors.white,
                     decoration: TextDecoration.underline,
                     fontSize: 11,
@@ -65,14 +66,18 @@ class MessageStatusRow extends StatelessWidget {
         );
 
       case MessageStatus.sent:
-        return const Row(
+        return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.done_all_rounded, color: Color(0xFF00D4A0), size: 14),
-            SizedBox(width: 4),
+            const Icon(
+              Icons.done_all_rounded,
+              color: Color(0xFF00D4A0),
+              size: 14,
+            ),
+            const SizedBox(width: 4),
             Text(
-              'تم الإرسال',
-              style: TextStyle(color: Colors.white60, fontSize: 11),
+              context.l10n.sent,
+              style: const TextStyle(color: Colors.white60, fontSize: 11),
             ),
           ],
         );

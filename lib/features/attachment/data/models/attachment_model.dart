@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../../domain/entity/attachment_entity.dart';
 import '../../domain/validators/attachment_validator.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class AttachmentModel extends AttachmentEntity {
   const AttachmentModel({
@@ -20,8 +21,8 @@ class AttachmentModel extends AttachmentEntity {
     try {
       bytes = await file.readAsBytes();
     } catch (_) {
-      throw const AttachmentValidationException(
-        'تعذر قراءة بيانات الصورة المختارة.',
+      throw AttachmentValidationException(
+        CurrentL10n.strings.imageReadSelectedFailed,
       );
     }
 

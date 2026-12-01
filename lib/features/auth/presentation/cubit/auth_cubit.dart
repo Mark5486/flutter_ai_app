@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/user_entity.dart';
@@ -7,7 +9,7 @@ import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final IAuthRepository _authRepository;
-  StreamSubscription? _authSubscription;
+  StreamSubscription<Option<UserEntity>>? _authSubscription;
   UserEntity? _currentUser;
 
   UserEntity? get currentUser => _currentUser;

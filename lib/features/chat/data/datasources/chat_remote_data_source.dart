@@ -13,6 +13,7 @@ import 'package:http/http.dart' as http;
 import '../../../attachment/domain/entity/attachment_entity.dart';
 import '../models/chat_session_model.dart';
 import '../models/chat_message_model.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 abstract class IChatRemoteDataSource {
   Stream<List<ChatSessionModel>> getChatSessions();
@@ -86,9 +87,9 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
   static const _statusSent = 'sent';
   static const _statusFailed = 'failed';
 
-  static const _defaultChatTitle = 'محادثة جديدة';
-  static const _imageOnlyTitlePreview = 'صورة';
-  static const _audioOnlyTitlePreview = 'رسالة صوتية';
+  static String get _defaultChatTitle => CurrentL10n.strings.newChat;
+  static String get _imageOnlyTitlePreview => CurrentL10n.strings.photoTitle;
+  static String get _audioOnlyTitlePreview => CurrentL10n.strings.voiceMessage;
   static const _defaultPageSize = 30;
   static const _contextMessagesLimit = 20;
   static const _titlePreviewLength = 25;
@@ -107,7 +108,7 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     if (uid == null) {
       throw FirebaseAuthException(
         code: 'unauthenticated',
-        message: 'يجب تسجيل الدخول لاستخدام المحادثة.',
+        message: CurrentL10n.strings.chatLoginRequired,
       );
     }
 
@@ -262,20 +263,19 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     final messageSnapshot = await messageRef.get();
 
     if (!messageSnapshot.exists) {
-      throw StateError('الرسالة غير موجودة.');
+      throw StateError(CurrentL10n.strings.messageNotFound);
     }
 
     final data = messageSnapshot.data()!;
 
     if (data[_fieldSenderId] != _senderUser) {
-      throw StateError('يمكن تعديل رسائلك الخاصة فقط.');
+      throw StateError(CurrentL10n.strings.editOwnOnly);
     }
 
     final editedTimestamp = data[_fieldTimestamp] as Timestamp?;
     final hasImage = data[_fieldImageUrl] != null;
     final imageMimeType = data[_fieldImageMimeType] as String?;
 
-    
     final previousOriginal = data[_fieldOriginalText] as String?;
     final textBeforeEdit = data[_fieldText] as String? ?? '';
 
@@ -310,9 +310,7 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     await batch.commit();
 
     final imageBytes =
-        hasImage
-            ? await _loadImageBytes(data[_fieldImageUrl] as String)
-            : null;
+        hasImage ? await _loadImageBytes(data[_fieldImageUrl] as String) : null;
 
     await _generateAndSaveReply(
       chatId: chatId,
@@ -331,13 +329,13 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     final userMessageSnapshot = await userMessageRef.get();
 
     if (!userMessageSnapshot.exists) {
-      throw StateError('الرسالة غير موجودة.');
+      throw StateError(CurrentL10n.strings.messageNotFound);
     }
 
     final data = userMessageSnapshot.data()!;
 
     if (data[_fieldSenderId] != _senderUser) {
-      throw StateError('يمكن إعادة محاولة رسائل المستخدم فقط.');
+      throw StateError(CurrentL10n.strings.retryUserOnly);
     }
 
     if (data[_fieldStatus] != _statusFailed) {
@@ -359,15 +357,15 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     final imageUrl = data[_fieldImageUrl] as String?;
     final imageMimeType = data[_fieldImageMimeType] as String?;
 
-    final imageBytes = imageUrl != null ? await _loadImageBytes(imageUrl) : null;
+    final imageBytes =
+        imageUrl != null ? await _loadImageBytes(imageUrl) : null;
 
     await _generateAndSaveReply(
       chatId: chatId,
       userMessageRef: userMessageRef,
       imageBytes: imageBytes,
-      imageMimeType: imageBytes != null
-          ? (imageMimeType ?? _compressedMime)
-          : null,
+      imageMimeType:
+          imageBytes != null ? (imageMimeType ?? _compressedMime) : null,
     );
   }
 
@@ -463,12 +461,12 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
     if (currentUser == null) {
       throw FirebaseAuthException(
         code: 'unauthenticated',
-        message: 'انتهت جلسة تسجيل الدخول. سجّل الدخول مجددًا.',
+        message: CurrentL10n.strings.sessionExpired,
       );
     }
     final idToken = await currentUser.getIdToken();
     if (idToken == null || idToken.isEmpty) {
-      throw StateError('تعذر التحقق من جلسة تسجيل الدخول.');
+      throw StateError(CurrentL10n.strings.sessionVerifyFailed);
     }
 
     final response = await _httpClient
@@ -494,20 +492,20 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception(
-        'تعذر الحصول على رد من المساعد (رمز ${response.statusCode}).',
+        CurrentL10n.strings.assistantReplyFailed(response.statusCode),
       );
     }
 
     final decoded = jsonDecode(response.body);
 
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('استجابة الخادم غير صالحة.');
+      throw FormatException(CurrentL10n.strings.serverResponseInvalid);
     }
 
     final text = decoded['text'];
 
     if (text is! String || text.trim().isEmpty) {
-      throw const FormatException('استجابة الذكاء الاصطناعي فارغة.');
+      throw FormatException(CurrentL10n.strings.aiResponseEmpty);
     }
 
     return _AiReply(
@@ -552,7 +550,6 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
   Future<_PreparedImage> _prepareImageData(Uint8List bytes) async {
     var compressed = bytes;
 
-    
     if (!kIsWeb) {
       try {
         final firstPass = await FlutterImageCompress.compressWithList(
@@ -584,7 +581,7 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
 
     final encoded = base64Encode(compressed);
     if (encoded.length > _hardEncodedImageLimit) {
-      throw Exception('حجم الصورة كبير جداً حتى بعد الضغط. جرّب صورة أصغر.');
+      throw Exception(CurrentL10n.strings.imageTooLargeAfterCompress);
     }
 
     return _PreparedImage(
@@ -603,7 +600,7 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
         .timeout(const Duration(seconds: 20));
 
     if (response.statusCode != 200) {
-      throw Exception('تعذر تحميل الصورة لإعادة المحاولة.');
+      throw Exception(CurrentL10n.strings.imageReloadFailed);
     }
 
     return response.bodyBytes;
@@ -620,8 +617,8 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
       final batch = _firestore.batch();
       final end =
           start + 500 > messages.docs.length
-          ? messages.docs.length
-          : start + 500;
+              ? messages.docs.length
+              : start + 500;
 
       for (final message in messages.docs.sublist(start, end)) {
         batch.delete(message.reference);
@@ -649,20 +646,28 @@ class ChatRemoteDataSourceImpl implements IChatRemoteDataSource {
 
   void _validateChatId(String chatId) {
     if (chatId.trim().isEmpty) {
-      throw ArgumentError.value(chatId, 'chatId', 'معرف المحادثة غير صالح');
+      throw ArgumentError.value(
+        chatId,
+        'chatId',
+        CurrentL10n.strings.invalidChatId,
+      );
     }
   }
 
   void _validateMessage(String text, {bool allowEmpty = false}) {
     if (!allowEmpty && text.isEmpty) {
-      throw ArgumentError.value(text, 'text', 'لا يمكن إرسال رسالة فارغة');
+      throw ArgumentError.value(
+        text,
+        'text',
+        CurrentL10n.strings.cannotSendEmpty,
+      );
     }
 
     if (text.length > _maxMessageLength) {
       throw ArgumentError.value(
         text,
         'text',
-        'الرسالة طويلة جدًا. الحد الأقصى $_maxMessageLength حرف.',
+        CurrentL10n.strings.messageTooLong(_maxMessageLength),
       );
     }
   }

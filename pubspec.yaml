@@ -10,6 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.8
   get_it: ^9.2.1
@@ -27,7 +29,10 @@ dependencies:
   audioplayers: ^6.6.0
   path_provider: ^2.1.5
   flutter_image_compress: ^2.3.0  # ⬅️ 
-  url_launcher: ^6.3.0  # ⬅️ ح
+  url_launcher: ^6.3.0
+  intl: any  # ⬅️ ح
+  markdown_widget: ^2.3.2+8
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -38,3 +43,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true

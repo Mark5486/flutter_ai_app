@@ -3,6 +3,7 @@ import 'package:flutter_ai_app/features/attachment/presentation/cubit/attachment
 import 'package:flutter_ai_app/features/attachment/presentation/cubit/attachment_state.dart';
 import 'package:flutter_ai_app/features/attachment/presentation/widgets/attachment_preview_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class AttachmentView extends StatelessWidget {
   const AttachmentView({super.key});
@@ -17,7 +18,7 @@ class AttachmentView extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: () => context.read<AttachmentCubit>().pickImage(),
             icon: const Icon(Icons.image_outlined),
-            label: const Text('اختيار صورة'),
+            label: Text(context.l10n.pickImage),
           ),
           const SizedBox(height: 24),
           BlocBuilder<AttachmentCubit, AttachmentState>(
@@ -55,7 +56,7 @@ class AttachmentView extends StatelessWidget {
                           onPressed:
                               () => context.read<AttachmentCubit>().retry(),
                           icon: const Icon(Icons.refresh),
-                          label: const Text('إعادة المحاولة'),
+                          label: Text(context.l10n.retry),
                         ),
                       ],
                     ),
@@ -63,12 +64,12 @@ class AttachmentView extends StatelessWidget {
                 );
               }
 
-              return const Center(
+              return Center(
                 child: Padding(
-                  padding: EdgeInsets.all(32.0),
+                  padding: const EdgeInsets.all(32.0),
                   child: Text(
-                    'قم باختيار صورة لعرضها هنا',
-                    style: TextStyle(color: Colors.grey, fontSize: 16),
+                    context.l10n.chooseImagePrompt,
+                    style: const TextStyle(color: Colors.grey, fontSize: 16),
                   ),
                 ),
               );
