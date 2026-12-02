@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -78,6 +79,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> signInWithGoogle() async {
+    if (kIsWeb) {
+      try {
+        final userCredential = await _firebaseAuth.signInWithPopup(
+          GoogleAuthProvider(),
+        );
+        final webUser = UserModel.fromFirebaseUser(userCredential.user!);
+        await _saveUserToFirestore(webUser);
+        return webUser;
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'popup-closed-by-user' ||
+            e.code == 'cancelled-popup-request' ||
+            e.code == 'user-cancelled') {
+          throw const FormatException('CANCELED_BY_USER');
+        }
+        rethrow;
+      }
+    }
     final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
     if (googleUser == null) {
       throw const FormatException('CANCELED_BY_USER');
@@ -103,6 +121,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> logout() async {
+    if (kIsWeb) {
+      await _firebaseAuth.signOut();
+      return;
+    }
     await Future.wait([_firebaseAuth.signOut(), _googleSignIn.signOut()]);
   }
 

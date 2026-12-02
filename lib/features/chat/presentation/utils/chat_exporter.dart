@@ -1,8 +1,8 @@
-import 'dart:io';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_ai_app/features/chat/domain/entities/chat_message.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
+import 'file_delivery.dart';
 import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 Future<bool> exportConversationAsHtml({
@@ -13,21 +13,12 @@ Future<bool> exportConversationAsHtml({
     return false;
   }
 
-  final directory = await getTemporaryDirectory();
-  final file = File(
-    '${directory.path}/chat-${DateTime.now().millisecondsSinceEpoch}.html',
+  return deliverFile(
+    bytes: Uint8List.fromList(utf8.encode(_buildHtml(messages, title))),
+    fileName: 'chat-${DateTime.now().millisecondsSinceEpoch}.html',
+    mimeType: 'text/html',
+    subject: title,
   );
-
-  await file.writeAsString(_buildHtml(messages, title), flush: true);
-
-  await SharePlus.instance.share(
-    ShareParams(
-      files: [XFile(file.path, mimeType: 'text/html')],
-      subject: title,
-    ),
-  );
-
-  return true;
 }
 
 String _buildHtml(List<ChatMessage> messages, String title) {
