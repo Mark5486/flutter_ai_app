@@ -43,6 +43,12 @@ configure<ApplicationExtension> {
     }
 
     signingConfigs {
+        maybeCreate("debug").apply {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (hasReleaseKey) {
             create("release") {
                 keyAlias = keyProperties.getProperty("keyAlias")

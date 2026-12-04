@@ -87,10 +87,21 @@ class AuthRepositoryImpl implements IAuthRepository {
       if (e.code == 'sign_in_canceled') {
         return const Left(GoogleSignInCancelledFailure());
       }
+      final platformMessage = e.message ?? '';
+      if (e.code == 'sign_in_failed' &&
+          (platformMessage.contains('ApiException: 10') ||
+              platformMessage.contains('DEVELOPER_ERROR'))) {
+        return const Left(GoogleSignInUnavailableFailure());
+      }
       return Left(
         ServerAuthFailure(e.message ?? CurrentL10n.strings.authGoogleError),
       );
     } on FirebaseAuthException catch (e) {
+      if (e.code == 'operation-not-allowed' ||
+          e.code == 'internal-error' ||
+          e.code == 'missing-android-api-key') {
+        return const Left(GoogleSignInUnavailableFailure());
+      }
       return Left(_handleFirebaseAuthException(e));
     } catch (e) {
       return Left(ServerAuthFailure(e.toString()));

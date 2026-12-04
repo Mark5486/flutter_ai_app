@@ -52,6 +52,7 @@ app.*.map.json
 # Android signing and Firebase client config
 *.jks
 *.keystore
+!android/app/debug.keystore
 key.properties
 **/android/key.properties
 android/app/google-services.json

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' as intl;
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 
+
 abstract class AppLocalizations {
   AppLocalizations(String locale)
     : localeName = intl.Intl.canonicalizedLocale(locale.toString());
@@ -200,6 +201,8 @@ abstract class AppLocalizations {
 
   String get language;
 
+  String get account;
+
   String get languageArabic;
 
   String get languageEnglish;
@@ -313,6 +316,8 @@ abstract class AppLocalizations {
   String get authNoAccountForEmail;
 
   String get authGoogleCancelled;
+
+  String get authGoogleUnavailable;
 
   String get authCheckConnectionRetry;
 

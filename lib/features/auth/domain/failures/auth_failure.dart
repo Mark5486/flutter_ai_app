@@ -52,6 +52,14 @@ class GoogleSignInCancelledFailure extends AuthFailure {
   String get defaultMessage => CurrentL10n.strings.authGoogleCancelled;
 }
 
+class GoogleSignInUnavailableFailure extends AuthFailure {
+  const GoogleSignInUnavailableFailure([String? message])
+    : super(message: message);
+
+  @override
+  String get defaultMessage => CurrentL10n.strings.authGoogleUnavailable;
+}
+
 class NetworkAuthFailure extends AuthFailure {
   const NetworkAuthFailure([String? message]) : super(message: message);
 

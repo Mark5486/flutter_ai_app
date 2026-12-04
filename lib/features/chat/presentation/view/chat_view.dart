@@ -14,6 +14,7 @@ import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
 import '../widgets/message_bubble.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
+import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/chat/presentation/pages/chat_search_page.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 import 'package:flutter_ai_app/features/chat/domain/entities/chat_message.dart';
@@ -153,29 +154,9 @@ class _ChatHeader extends StatelessWidget {
               ),
               if (!compact) ...[
                 const SizedBox(width: 4),
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF8E6BFF), Color(0xFF5B3DD8)],
-                    ),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF9F7BFF).withValues(alpha: 0.35),
-                        blurRadius: 18,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.smart_toy_rounded,
-                    color: Colors.white,
-                  ),
-                ),
+                const _ProfileAvatar(size: 42, showRobot: true),
+              ] else ...[
+                const _ProfileAvatar(size: 32, showRobot: false),
               ],
               const SizedBox(width: 12),
               Expanded(
@@ -778,6 +759,73 @@ class _QuickReplies extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _ProfileAvatar extends StatelessWidget {
+  const _ProfileAvatar({required this.size, required this.showRobot});
+
+  final double size;
+  final bool showRobot;
+
+  @override
+  Widget build(BuildContext context) {
+    final photoUrl = context.select<AuthCubit, String?>(
+      (cubit) => cubit.currentUser?.photoUrl,
+    );
+
+    final robot = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF8E6BFF), Color(0xFF5B3DD8)],
+        ),
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF9F7BFF).withValues(alpha: 0.35),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Icon(
+        Icons.smart_toy_rounded,
+        color: Colors.white,
+        size: size * 0.55,
+      ),
+    );
+
+    if (photoUrl == null || photoUrl.isEmpty) {
+      return showRobot ? robot : const SizedBox.shrink();
+    }
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF9F7BFF).withValues(alpha: 0.35),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.network(
+          photoUrl,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => robot,
+        ),
+      ),
     );
   }
 }

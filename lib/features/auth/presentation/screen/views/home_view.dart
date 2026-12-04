@@ -122,7 +122,17 @@ class _HomeViewContent extends StatelessWidget {
         floatingActionButton: FloatingActionButton(
           backgroundColor: AppTheme.surfaceHigh,
           foregroundColor: Colors.white70,
-          onPressed: () => context.read<AuthCubit>().logout(),
+          onPressed: () async {
+            await context.read<AuthCubit>().logout();
+            if (!context.mounted) {
+              return;
+            }
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.initial,
+              (route) => false,
+            );
+          },
           child: const Icon(Icons.logout_rounded),
         ),
       ),

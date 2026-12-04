@@ -4,6 +4,7 @@ import 'package:flutter_ai_app/core/theme/app_theme.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/login_form.dart';
+import 'package:flutter_ai_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginView extends StatelessWidget {
@@ -35,15 +36,40 @@ class _LoginViewContent extends StatelessWidget {
         body: Container(
           decoration: const BoxDecoration(gradient: AppTheme.pageGradient),
           child: const SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(20),
-                child: _GlassCard(child: LoginForm()),
-              ),
+            child: Stack(
+              children: [
+                Center(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.all(20),
+                    child: _GlassCard(child: LoginForm()),
+                  ),
+                ),
+                PositionedDirectional(top: 8, end: 8, child: _LanguageToggle()),
+              ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LanguageToggle extends StatelessWidget {
+  const _LanguageToggle();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsCubit>().state;
+    final isArabic =
+        (settings.locale ?? Localizations.localeOf(context)).languageCode ==
+        'ar';
+
+    return TextButton.icon(
+      onPressed:
+          () =>
+              context.read<SettingsCubit>().setLanguage(isArabic ? 'en' : 'ar'),
+      icon: const Icon(Icons.language_rounded, size: 18),
+      label: Text(isArabic ? 'English' : 'العربية'),
     );
   }
 }

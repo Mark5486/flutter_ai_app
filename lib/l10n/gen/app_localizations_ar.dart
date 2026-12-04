@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
+
 class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
@@ -259,6 +260,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
+  String get account => 'الحساب';
+
+  @override
   String get languageArabic => 'العربية';
 
   @override
@@ -437,6 +441,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authGoogleCancelled => 'تم إلغاء عملية تسجيل الدخول عبر Google';
+
+  @override
+  String get authGoogleUnavailable =>
+      'تسجيل الدخول بـ Google غير متاح على هذا الجهاز أو في هذه النسخة. استخدم البريد الإلكتروني وكلمة المرور بدلاً منه.';
 
   @override
   String get authCheckConnectionRetry =>
