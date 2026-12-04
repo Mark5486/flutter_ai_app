@@ -118,3 +118,117 @@ jobs:
         with:
           name: flutter-ai-web
           path: build/web
+
+  android-emulator:
+    name: Android emulator (API 34, launch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Point Flutter to JDK 21
+        run: flutter config --jdk-dir="$JAVA_HOME"
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Boot emulator, install and launch the app
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -o pipefail
+            pkg=com.example.flutter_ai_app
+            apk=build/app/outputs/flutter-apk/app-debug.apk
+
+            if [ ! -f "$apk" ]; then
+              echo "::error::$apk was not produced"
+              exit 1
+            fi
+
+            adb wait-for-device
+            booted=$(adb shell getprop sys.boot_completed | tr -d '\r')
+            echo "::notice::sys.boot_completed=$booted sdk=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+            if [ "$booted" != "1" ]; then
+              echo "::error::emulator did not finish booting"
+              exit 1
+            fi
+
+            adb install -r "$apk"
+            adb shell am start -W -n "$pkg/.MainActivity"
+
+            sleep 25
+
+            pid=$(adb shell pidof "$pkg" | tr -d '\r')
+            if [ -z "$pid" ]; then
+              echo "::error::$pkg is not running 25s after launch"
+              adb logcat -d -t 300 | grep -E 'FATAL|AndroidRuntime|flutter' | tail -40 || true
+              exit 1
+            fi
+            echo "::notice::app running, pid $pid"
+
+            resumed=$(adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity' || true)
+            echo "resumed activity: $resumed"
+            case "$resumed" in
+              *"$pkg"*) echo "::notice::app activity is the resumed one" ;;
+              *)
+                echo "::error::app process is up but its activity is not resumed"
+                exit 1
+                ;;
+            esac
+
+            crash=$(adb logcat -d -t 1500 -s AndroidRuntime:E | grep -F "$pkg" || true)
+            if [ -n "$crash" ]; then
+              echo "::error::crash in $pkg reported by AndroidRuntime"
+              printf '%s\n' "$crash" | head -30 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+              exit 1
+            fi
+            echo "::notice::no AndroidRuntime crash for $pkg in logcat"
+
+      - name: Collect logcat
+        if: failure()
+        run: |
+          adb logcat -d > "$RUNNER_TEMP/logcat.txt" 2>/dev/null || true
+          tail -120 "$RUNNER_TEMP/logcat.txt" 2>/dev/null || true
+
+      - name: Upload logcat
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-logcat
+          path: ${{ runner.temp }}/logcat.txt
+          if-no-files-found: ignore
