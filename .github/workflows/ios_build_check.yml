@@ -27,11 +27,73 @@ jobs:
           flutter-version: '3.50.1'
           cache: true
 
+      - name: Use CocoaPods (disable Swift Package Manager)
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: flutter config --no-enable-swift-package-manager ==="
+            flutter config --no-enable-swift-package-manager
+            flutter config --list | grep -i "swift-package" || true
+            echo "::notice::spm=$(flutter config --list | grep -i 'swift-package' | tr -s ' ')"
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
+
+      - name: Flutter doctor
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: flutter doctor ==="
+            xcodebuild -version || true
+            pod --version || true
+            flutter --version || true
+            flutter doctor -v || true
+            echo "::notice::xcode=$(xcodebuild -version 2>/dev/null | head -1)"
+            echo "::notice::cocoapods=$(pod --version 2>/dev/null | head -1)"
+            echo "::notice::flutter=$(flutter --version 2>/dev/null | head -1)"
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
+
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: flutter pub get ==="
+            flutter pub get
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
 
       - name: Generate localizations
-        run: flutter gen-l10n
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: flutter gen-l10n ==="
+            flutter gen-l10n
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
+
+      - name: CocoaPods install
+        working-directory: ios
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: pod install ==="
+            pod install --repo-update
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
 
       - name: Build iOS (no codesign)
-        run: flutter build ios --release --no-codesign
+        run: |
+          set -o pipefail
+          {
+            echo "=== stage: flutter build ios ==="
+            flutter build ios --release --no-codesign
+          } 2>&1 | tee -a "$RUNNER_TEMP/ios.log"
+
+      - name: Publish failure lines as annotations
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/ios.log"
+          if [ ! -f "$log" ]; then
+            echo "::error::no captured log was written"
+            exit 0
+          fi
+          grep -n -i -E "error|fatal|failed|not found|no such module|BUILD FAILED|Could not|✗" "$log" \
+            | tail -14 \
+            | tr -d '\r' \
+            | while IFS= read -r line; do echo "::error::${line:0:800}"; done
+          exit 0
