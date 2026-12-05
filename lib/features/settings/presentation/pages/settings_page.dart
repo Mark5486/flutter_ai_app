@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
-import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_ai_app/features/settings/presentation/cubit/settings_cubit.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -66,32 +63,6 @@ class SettingsPage extends StatelessWidget {
                 label: context.l10n.languageEnglish,
                 selected: state.locale?.languageCode == 'en',
                 onTap: () => context.read<SettingsCubit>().setLanguage('en'),
-              ),
-              const SizedBox(height: 24),
-              _SectionTitle(text: context.l10n.account),
-              _ChoiceTile(
-                icon: Icons.logout_rounded,
-                label: context.l10n.logout,
-                selected: false,
-                onTap: () async {
-                  final auth = context.read<AuthCubit>();
-                  await auth.logout();
-                  if (!context.mounted) {
-                    return;
-                  }
-                  final authState = auth.state;
-                  if (authState is AuthFailureState) {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text(authState.message)));
-                    return;
-                  }
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    AppRoutes.register,
-                    (route) => false,
-                  );
-                },
               ),
             ],
           );

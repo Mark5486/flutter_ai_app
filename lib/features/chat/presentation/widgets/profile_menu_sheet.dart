@@ -9,7 +9,6 @@ import 'package:flutter_ai_app/features/auth/domain/entities/user_entity.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_ai_app/features/chat/presentation/widgets/profile_avatar.dart';
-import 'package:flutter_ai_app/features/settings/presentation/cubit/settings_cubit.dart';
 
 const int _maxPickedPhotoBytes = 25 * 1024 * 1024;
 
@@ -41,9 +40,6 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
     final user = context.select<AuthCubit, UserEntity?>(
       (cubit) => cubit.currentUser,
     );
-    final settings = context.watch<SettingsCubit>();
-    final isArabic = settings.state.locale?.languageCode == 'ar';
-
     final displayName = user?.displayName?.trim();
     final title =
         (displayName != null && displayName.isNotEmpty)
@@ -107,12 +103,6 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
                     )
                     : null,
             onTap: _updatingPhoto ? null : _changePhoto,
-          ),
-          _SheetAction(
-            icon: Icons.translate_rounded,
-            label: l10n.language,
-            trailingText: isArabic ? 'العربية' : 'English',
-            onTap: _updatingPhoto ? null : _toggleLanguage,
           ),
           _SheetAction(
             icon: Icons.logout_rounded,
@@ -188,12 +178,6 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
     }
   }
 
-  Future<void> _toggleLanguage() async {
-    final settings = context.read<SettingsCubit>();
-    final isArabic = settings.state.locale?.languageCode == 'ar';
-    await settings.setLanguage(isArabic ? 'en' : 'ar');
-  }
-
   Future<void> _signOut() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
@@ -217,7 +201,6 @@ class _SheetAction extends StatelessWidget {
     required this.label,
     this.onTap,
     this.trailing,
-    this.trailingText,
     this.isDestructive = false,
   });
 
@@ -225,7 +208,6 @@ class _SheetAction extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
   final Widget? trailing;
-  final String? trailingText;
   final bool isDestructive;
 
   @override
@@ -244,17 +226,7 @@ class _SheetAction extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
       ),
-      trailing:
-          trailing ??
-          (trailingText == null
-              ? null
-              : Text(
-                trailingText!,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.5),
-                  fontSize: 13,
-                ),
-              )),
+      trailing: trailing,
     );
   }
 }
