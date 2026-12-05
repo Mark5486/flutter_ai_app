@@ -8,6 +8,7 @@ class UserModel extends UserEntity {
     required super.email,
     super.displayName,
     super.photoUrl,
+    super.photoBase64,
     super.phoneNumber,
     super.isEmailVerified = false,
     required super.provider,
@@ -54,6 +55,7 @@ class UserModel extends UserEntity {
       email: map['email'] as String? ?? '',
       displayName: map['displayName'] as String?,
       photoUrl: map['photoUrl'] as String?,
+      photoBase64: map['photoBase64'] as String?,
       phoneNumber: map['phoneNumber'] as String?,
       isEmailVerified: map['isEmailVerified'] as bool? ?? false,
       provider: AuthProvider.values.firstWhere(
@@ -83,5 +85,32 @@ class UserModel extends UserEntity {
       'createdAt': createdAt?.millisecondsSinceEpoch,
       'lastLoginAt': DateTime.now().millisecondsSinceEpoch,
     };
+  }
+
+  @override
+  UserModel copyWith({
+    String? uid,
+    String? email,
+    String? displayName,
+    String? photoUrl,
+    String? photoBase64,
+    String? phoneNumber,
+    bool? isEmailVerified,
+    AuthProvider? provider,
+    DateTime? createdAt,
+    DateTime? lastLoginAt,
+  }) {
+    return UserModel(
+      uid: uid ?? this.uid,
+      email: email ?? this.email,
+      displayName: displayName ?? this.displayName,
+      photoUrl: photoUrl ?? this.photoUrl,
+      photoBase64: photoBase64 ?? this.photoBase64,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      isEmailVerified: isEmailVerified ?? this.isEmailVerified,
+      provider: provider ?? this.provider,
+      createdAt: createdAt ?? this.createdAt,
+      lastLoginAt: lastLoginAt ?? this.lastLoginAt,
+    );
   }
 }

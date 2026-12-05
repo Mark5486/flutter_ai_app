@@ -23,4 +23,8 @@ abstract interface class IAuthRepository {
   Future<Either<AuthFailure, Unit>> sendPasswordResetEmail(String email);
 
   Future<Either<AuthFailure, Unit>> logout();
+
+  Future<Either<AuthFailure, UserEntity>> updateProfilePhoto({
+    required String photoBase64,
+  });
 }

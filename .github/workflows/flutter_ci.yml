@@ -119,6 +119,12 @@ jobs:
           name: flutter-ai-web
           path: build/web
 
+  # NOTE for anyone editing this job: android-emulator-runner does NOT run `script`
+  # as one bash script. It splits it into one command per line and runs each line
+  # separately with `sh -c` (src/script-parser.ts, src/main.ts). So every line
+  # below is a complete, self-contained POSIX sh command: no `set -o pipefail`,
+  # no bash-isms, and no variables shared between lines. The action's own docs
+  # show multi-line scripts, but multi-line `if`/`while` blocks break here.
   android-emulator:
     name: Android emulator (API 34, launch)
     runs-on: ubuntu-latest
@@ -171,64 +177,47 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
-            set -o pipefail
-            pkg=com.example.flutter_ai_app
-            apk=build/app/outputs/flutter-apk/app-debug.apk
+            echo "=== emulator launch check ===" >> /tmp/emulator.log
+            test -f build/app/outputs/flutter-apk/app-debug.apk || { echo "::error::debug APK was not produced"; exit 1; }
+            adb wait-for-device || { echo "::error::adb never saw the device"; exit 1; }
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'); sdk=$(adb shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r'); echo "::notice::boot_completed=${boot:-none} sdk=${sdk:-none}"; printf 'boot_completed=%s sdk=%s\n' "$boot" "$sdk" >> /tmp/emulator.log; test "$boot" = "1" || { echo "::error::emulator did not finish booting (sys.boot_completed=$boot)"; exit 1; }
+            out=$(adb install -r -t build/app/outputs/flutter-apk/app-debug.apk 2>&1); printf '%s\n' "$out"; printf '=== adb install -r -t ===\n%s\n' "$out" >> /tmp/emulator.log; case "$out" in *Success*) echo "::notice::debug APK installed" ;; *) echo "::error::adb install did not report Success"; exit 1 ;; esac
+            out=$(adb shell am start -W -n com.example.flutter_ai_app/.MainActivity 2>&1); printf '%s\n' "$out"; printf '=== am start -W ===\n%s\n' "$out" >> /tmp/emulator.log; case "$out" in *"Status: ok"*|*"Activity not started"*|*"Warning: Activity"*) echo "::notice::am start reported a launch" ;; *) echo "::error::am start did not report a successful launch"; exit 1 ;; esac
+            i=0; pid=""; while [ "$i" -lt 45 ] && [ -z "$pid" ]; do pid=$(adb shell pidof com.example.flutter_ai_app 2>/dev/null | tr -d '\r'); i=$((i+1)); [ -n "$pid" ] || sleep 2; done; echo "::notice::pidof=${pid:-none} after $i polls"; printf 'pidof=%s\n' "$pid" >> /tmp/emulator.log; test -n "$pid" || { echo "::error::com.example.flutter_ai_app is not running about 90s after launch"; exit 1; }
+            resumed=$(adb shell dumpsys activity activities 2>/dev/null | grep -i -m 1 "ResumedActivity"); focus=$(adb shell dumpsys window 2>/dev/null | grep -m 1 -i "mCurrentFocus"); echo "::notice::resumed=${resumed:-none}"; echo "::notice::focus=${focus:-none}"; printf 'resumed=%s\n' "$resumed" >> /tmp/emulator.log; printf 'focus=%s\n' "$focus" >> /tmp/emulator.log; case "$resumed$focus" in *com.example.flutter_ai_app*) echo "::notice::app is the resumed or focused activity" ;; *) echo "::error::app process is up but neither the resumed activity nor the focused window is com.example.flutter_ai_app"; exit 1 ;; esac
+            crash=$(adb logcat -d -b crash -t 200 2>/dev/null | grep -F com.example.flutter_ai_app); if [ -n "$crash" ]; then printf '%s\n' "$crash" >> /tmp/emulator.log; echo "::error::crash for com.example.flutter_ai_app in the Android crash buffer"; exit 1; fi; echo "::notice::no crash for the app in the crash buffer"
+            echo "::notice::emulator launch check passed"
 
-            if [ ! -f "$apk" ]; then
-              echo "::error::$apk was not produced"
-              exit 1
-            fi
-
-            adb wait-for-device
-            booted=$(adb shell getprop sys.boot_completed | tr -d '\r')
-            echo "::notice::sys.boot_completed=$booted sdk=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-            if [ "$booted" != "1" ]; then
-              echo "::error::emulator did not finish booting"
-              exit 1
-            fi
-
-            adb install -r "$apk"
-            adb shell am start -W -n "$pkg/.MainActivity"
-
-            sleep 25
-
-            pid=$(adb shell pidof "$pkg" | tr -d '\r')
-            if [ -z "$pid" ]; then
-              echo "::error::$pkg is not running 25s after launch"
-              adb logcat -d -t 300 | grep -E 'FATAL|AndroidRuntime|flutter' | tail -40 || true
-              exit 1
-            fi
-            echo "::notice::app running, pid $pid"
-
-            resumed=$(adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity' || true)
-            echo "resumed activity: $resumed"
-            case "$resumed" in
-              *"$pkg"*) echo "::notice::app activity is the resumed one" ;;
-              *)
-                echo "::error::app process is up but its activity is not resumed"
-                exit 1
-                ;;
-            esac
-
-            crash=$(adb logcat -d -t 1500 -s AndroidRuntime:E | grep -F "$pkg" || true)
-            if [ -n "$crash" ]; then
-              echo "::error::crash in $pkg reported by AndroidRuntime"
-              printf '%s\n' "$crash" | head -30 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
-              exit 1
-            fi
-            echo "::notice::no AndroidRuntime crash for $pkg in logcat"
+      - name: Publish emulator log as annotations
+        if: failure()
+        run: |
+          log=/tmp/emulator.log
+          if [ ! -f "$log" ]; then
+            echo "::error::no emulator log was captured"
+            exit 0
+          fi
+          echo "=== last 40 lines of the emulator log ==="
+          tail -40 "$log" | tr -d '\r' | while IFS= read -r line; do echo "::notice::${line:0:400}"; done
+          echo "=== error-ish lines ==="
+          grep -n -i -E "error|fatal|failed|failure|INSTALL_|not started|exception|denied|refused" "$log" \
+            | tail -20 \
+            | tr -d '\r' \
+            | while IFS= read -r line; do echo "::error::${line:0:800}"; done
+          exit 0
 
       - name: Collect logcat
         if: failure()
         run: |
-          adb logcat -d > "$RUNNER_TEMP/logcat.txt" 2>/dev/null || true
+          timeout 30 adb logcat -d > "$RUNNER_TEMP/logcat.txt" 2>/dev/null || true
+          timeout 10 adb devices >> "$RUNNER_TEMP/logcat.txt" 2>&1 || true
           tail -120 "$RUNNER_TEMP/logcat.txt" 2>/dev/null || true
 
-      - name: Upload logcat
+      - name: Upload emulator diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: android-emulator-logcat
-          path: ${{ runner.temp }}/logcat.txt
+          name: android-emulator-diagnostics
+          path: |
+            /tmp/emulator.log
+            ${{ runner.temp }}/logcat.txt
           if-no-files-found: ignore

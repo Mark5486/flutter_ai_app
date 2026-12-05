@@ -32,6 +32,7 @@ dependencies:
   url_launcher: ^6.3.0
   intl: any  # ⬅️ ح
   markdown_widget: ^2.3.2+8
+  image: ^4.5.4
   share_plus: ^13.3.1
   web: ^1.1.0
 

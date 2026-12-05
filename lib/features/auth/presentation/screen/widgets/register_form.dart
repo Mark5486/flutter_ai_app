@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/auth_header.dart';
@@ -106,6 +107,31 @@ class _RegisterFormState extends State<RegisterForm> {
                 icon: Icons.g_mobiledata,
                 isLoading: isLoading,
                 onPressed: () => context.read<AuthCubit>().signInWithGoogle(),
+              ),
+              const SizedBox(height: 20),
+              TextButton(
+                key: const Key('register-go-to-login'),
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.login);
+                },
+                child: Text.rich(
+                  TextSpan(
+                    text: context.l10n.haveAccount,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.6),
+                      fontSize: 14,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: context.l10n.loginNow,
+                        style: const TextStyle(
+                          color: Color(0xFF9F7BFF),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),

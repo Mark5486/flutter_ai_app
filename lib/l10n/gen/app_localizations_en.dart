@@ -1,7 +1,10 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
+// ignore_for_file: type=lint
 
+/// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
@@ -82,6 +85,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createAccountNow => 'Create one now';
+
+  @override
+  String get haveAccount => 'Already have an account? ';
+
+  @override
+  String get loginNow => 'Sign in';
 
   @override
   String get homeTitle => 'Welcome to your assistant';
@@ -453,6 +462,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoTitle => 'Photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get photoUpdated => 'Profile photo updated.';
+
+  @override
+  String get photoUpdateFailed =>
+      'Couldn\'t update your photo. Check your connection and try again.';
+
+  @override
+  String get photoTooLarge =>
+      'That image is too big to use. Pick a smaller one.';
+
+  @override
+  String get photoUnsupportedType =>
+      'That image format isn\'t supported. Try a JPG or PNG.';
 
   @override
   String get chatLoginRequired => 'You must sign in to use the chat.';

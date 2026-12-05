@@ -1,7 +1,10 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
+// ignore_for_file: type=lint
 
+/// The translations for Arabic (`ar`).
 class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
@@ -83,6 +86,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createAccountNow => 'أنشئ حساباً الآن';
+
+  @override
+  String get haveAccount => 'لديك حساب بالفعل؟ ';
+
+  @override
+  String get loginNow => 'سجل الدخول';
 
   @override
   String get homeTitle => 'أهلاً بك في مساعدك الذكي';
@@ -437,7 +446,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authNoAccountForEmail =>
-      'لم يتم العثور على حساب مرتبطة بهذا البريد';
+      'لم يتم العثور على حساب مرتبط بهذا البريد';
 
   @override
   String get authGoogleCancelled => 'تم إلغاء عملية تسجيل الدخول عبر Google';
@@ -452,6 +461,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoTitle => 'صورة';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get photoUpdated => 'تم تحديث صورة الملف الشخصي.';
+
+  @override
+  String get photoUpdateFailed =>
+      'تعذر تحديث الصورة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get photoTooLarge => 'الصورة كبيرة جدًا. اختر صورة أصغر.';
+
+  @override
+  String get photoUnsupportedType =>
+      'صيغة الصورة غير مدعومة. جرّب صورة JPG أو PNG.';
 
   @override
   String get chatLoginRequired => 'يجب تسجيل الدخول لاستخدام المحادثة.';

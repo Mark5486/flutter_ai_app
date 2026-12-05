@@ -91,6 +91,22 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
+  Future<void> updateProfilePhoto({required String photoBase64}) async {
+    final result = await _authRepository.updateProfilePhoto(
+      photoBase64: photoBase64,
+    );
+
+    result.fold(
+      (failure) {
+        emit(AuthFailureState(failure.message));
+      },
+      (user) {
+        _currentUser = user;
+        emit(Authenticated(user));
+      },
+    );
+  }
+
   Future<void> logout() async {
     emit(AuthLoading());
     final result = await _authRepository.logout();

@@ -13,6 +13,14 @@ service firebase.storage {
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
     }
 
+    match /users/{uid}/profile_photos/{fileName} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid)
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
     match /users/{uid}/audio/{fileName} {
       allow read, delete: if signedInAs(uid);
       allow create, update: if signedInAs(uid)

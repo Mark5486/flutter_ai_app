@@ -7,6 +7,7 @@ class UserEntity extends Equatable {
   final String email;
   final String? displayName;
   final String? photoUrl;
+  final String? photoBase64;
   final String? phoneNumber;
   final bool isEmailVerified;
   final AuthProvider provider;
@@ -18,6 +19,7 @@ class UserEntity extends Equatable {
     required this.email,
     this.displayName,
     this.photoUrl,
+    this.photoBase64,
     this.phoneNumber,
     this.isEmailVerified = false,
     required this.provider,
@@ -30,6 +32,7 @@ class UserEntity extends Equatable {
     String? email,
     String? displayName,
     String? photoUrl,
+    String? photoBase64,
     String? phoneNumber,
     bool? isEmailVerified,
     AuthProvider? provider,
@@ -41,6 +44,7 @@ class UserEntity extends Equatable {
       email: email ?? this.email,
       displayName: displayName ?? this.displayName,
       photoUrl: photoUrl ?? this.photoUrl,
+      photoBase64: photoBase64 ?? this.photoBase64,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       isEmailVerified: isEmailVerified ?? this.isEmailVerified,
       provider: provider ?? this.provider,
@@ -55,6 +59,7 @@ class UserEntity extends Equatable {
     email,
     displayName,
     photoUrl,
+    photoBase64,
     phoneNumber,
     isEmailVerified,
     provider,

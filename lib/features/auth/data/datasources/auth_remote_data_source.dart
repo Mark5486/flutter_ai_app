@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -16,6 +18,7 @@ abstract interface class AuthRemoteDataSource {
   Future<UserModel> signInWithGoogle();
   Future<void> sendPasswordResetEmail(String email);
   Future<void> logout();
+  Future<UserModel> updateProfilePhoto({required String photoBase64});
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -33,18 +36,32 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Stream<UserModel?> get authStateChanges {
-    return _firebaseAuth.authStateChanges().map((user) {
-      return user != null ? UserModel.fromFirebaseUser(user) : null;
+    return _firebaseAuth.authStateChanges().asyncMap((user) async {
+      if (user == null) return null;
+      return _withCustomPhoto(UserModel.fromFirebaseUser(user));
     });
   }
 
   @override
   Future<UserModel?> getCurrentUser() async {
     final user = _firebaseAuth.currentUser;
-    if (user != null) {
-      return UserModel.fromFirebaseUser(user);
+    if (user == null) return null;
+    return _withCustomPhoto(UserModel.fromFirebaseUser(user));
+  }
+
+  Future<UserModel> _withCustomPhoto(UserModel user) async {
+    try {
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .get()
+          .timeout(const Duration(seconds: 5));
+      final photoBase64 = snapshot.data()?['photoBase64'] as String?;
+      if (photoBase64 == null || photoBase64.isEmpty) return user;
+      return user.copyWith(photoBase64: photoBase64);
+    } catch (_) {
+      return user;
     }
-    return null;
   }
 
   @override
@@ -126,6 +143,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return;
     }
     await Future.wait([_firebaseAuth.signOut(), _googleSignIn.signOut()]);
+  }
+
+  @override
+  Future<UserModel> updateProfilePhoto({required String photoBase64}) async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+
+    await _firestore.collection('users').doc(user.uid).set({
+      'photoBase64': photoBase64,
+      'photoUpdatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+
+    return UserModel.fromFirebaseUser(user).copyWith(photoBase64: photoBase64);
   }
 
   Future<void> _saveUserToFirestore(UserModel user) async {

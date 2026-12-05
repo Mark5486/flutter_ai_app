@@ -130,6 +130,37 @@ class AuthRepositoryImpl implements IAuthRepository {
     }
   }
 
+  @override
+  Future<Either<AuthFailure, UserEntity>> updateProfilePhoto({
+    required String photoBase64,
+  }) async {
+    try {
+      final user = await _remoteDataSource.updateProfilePhoto(
+        photoBase64: photoBase64,
+      );
+      return Right(user);
+    } on FirebaseAuthException catch (e) {
+      return Left(_handleFirebaseAuthException(e));
+    } on FirebaseException catch (e) {
+      if (e.code == 'network-request-failed' ||
+          e.code == 'unavailable' ||
+          e.code == 'retry-limit-exceeded') {
+        return const Left(NetworkAuthFailure());
+      }
+      if (e.code == 'invalid-argument' || e.code == 'resource-exhausted') {
+        return Left(ServerAuthFailure(CurrentL10n.strings.photoUpdateFailed));
+      }
+      return Left(
+        ServerAuthFailure(
+          e.message ?? CurrentL10n.strings.authServerConnection,
+          code: e.code,
+        ),
+      );
+    } catch (e) {
+      return Left(ServerAuthFailure(e.toString()));
+    }
+  }
+
   AuthFailure _handleFirebaseAuthException(FirebaseAuthException e) {
     switch (e.code) {
       case 'user-not-found':
