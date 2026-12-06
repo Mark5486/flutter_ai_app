@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/chat_message.dart';
@@ -52,13 +53,19 @@ class MessageBubble extends StatelessWidget {
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               constraints: BoxConstraints(maxWidth: maxBubbleWidth),
-              margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+              margin: const EdgeInsets.symmetric(
+                vertical: AppSizes.paddingExtraSmall,
+                horizontal: AppSizes.paddingSmall,
+              ),
               padding: EdgeInsets.all(
                 message.hasImage || message.hasAudio ? 6 : 0,
               ).add(
                 message.text.trim().isEmpty
                     ? EdgeInsets.zero
-                    : const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    : const EdgeInsets.symmetric(
+                      horizontal: AppSizes.paddingSmall,
+                      vertical: AppSizes.paddingExtraSmall,
+                    ),
               ),
               decoration: BoxDecoration(
                 gradient:
@@ -91,8 +98,8 @@ class MessageBubble extends StatelessWidget {
                   ),
                 ],
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(18),
-                  topRight: const Radius.circular(18),
+                  topLeft: const Radius.circular(AppSizes.radius18),
+                  topRight: const Radius.circular(AppSizes.radius18),
                   bottomLeft: Radius.circular(isUser ? 18 : 4),
                   bottomRight: Radius.circular(isUser ? 4 : 18),
                 ),
@@ -216,7 +223,9 @@ class _EditMessageDialogState extends State<_EditMessageDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: const Color(0xFF1E1840),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSizes.radius20),
+      ),
       title: Text(context.l10n.editMessage),
       content: TextField(
         controller: _controller,
@@ -240,7 +249,7 @@ class _EditMessageDialogState extends State<_EditMessageDialog> {
             backgroundColor: const Color(0xFF9F7BFF),
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
             ),
           ),
           onPressed: () {
@@ -295,7 +304,7 @@ class _EditedMessageTextState extends State<_EditedMessageText> {
             ),
           ),
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: AppSizes.gap2),
         Align(
           alignment: Alignment.centerRight,
           child: _EditedTogglePill(
@@ -325,13 +334,16 @@ class _EditedTogglePill extends StatelessWidget {
               ? context.l10n.showEditedText
               : context.l10n.showOriginalText,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppSizes.radius10),
         onTap: onToggle,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.paddingSmall,
+            vertical: AppSizes.gap2,
+          ),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppSizes.radius10),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -340,10 +352,10 @@ class _EditedTogglePill extends StatelessWidget {
                 showingOriginal
                     ? Icons.keyboard_arrow_up
                     : Icons.keyboard_arrow_down,
-                size: 14,
+                size: AppSizes.icon14,
                 color: Colors.white54,
               ),
-              const SizedBox(width: 2),
+              const SizedBox(width: AppSizes.gap2),
               Text(
                 showingOriginal
                     ? context.l10n.editedVersion
@@ -367,9 +379,12 @@ class _ShareReplyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 12, bottom: 6),
+      padding: const EdgeInsets.only(
+        left: AppSizes.gap12,
+        bottom: AppSizes.gap6,
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
         onTap: () async {
           final messenger = ScaffoldMessenger.of(context);
           final failureText = context.l10n.shareFailed;
@@ -386,16 +401,19 @@ class _ShareReplyButton extends StatelessWidget {
           }
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.gap6,
+            vertical: AppSizes.paddingExtraSmall,
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
                 Icons.ios_share_rounded,
-                size: 14,
+                size: AppSizes.icon14,
                 color: Colors.white38,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSizes.paddingExtraSmall),
               Text(
                 context.l10n.shareReply,
                 style: const TextStyle(color: Colors.white38, fontSize: 11),

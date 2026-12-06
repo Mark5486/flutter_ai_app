@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 
@@ -46,7 +47,7 @@ class _RegisterViewContent extends StatelessWidget {
           child: const SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(20),
+                padding: EdgeInsets.all(AppSizes.gap20),
                 child: _GlassCard(child: RegisterForm()),
               ),
             ),
@@ -66,10 +67,10 @@ class _GlassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       constraints: const BoxConstraints(maxWidth: 420),
-      padding: const EdgeInsets.all(28),
+      padding: const EdgeInsets.all(AppSizes.gap28),
       decoration: BoxDecoration(
         color: AppTheme.surface.withValues(alpha: 0.65),
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppSizes.radius28),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
         boxShadow: [
           BoxShadow(

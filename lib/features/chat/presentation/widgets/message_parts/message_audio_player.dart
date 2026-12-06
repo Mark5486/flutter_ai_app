@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageAudioPlayer extends StatefulWidget {
@@ -161,12 +162,17 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
     final isPlaying = _playerState == PlayerState.playing;
 
     return Container(
-      margin: const EdgeInsets.all(8),
+      margin: const EdgeInsets.all(AppSizes.paddingSmall),
       constraints: const BoxConstraints(maxWidth: 260),
-      padding: const EdgeInsets.fromLTRB(8, 6, 12, 10),
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.paddingSmall,
+        AppSizes.gap6,
+        AppSizes.gap12,
+        AppSizes.gap10,
+      ),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Column(
@@ -179,7 +185,7 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                 hasError: _hasError,
                 onTap: _togglePlayback,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSizes.gap10),
               Expanded(
                 child: Text(
                   _hasError
@@ -189,7 +195,7 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                 ),
               ),
               InkWell(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.radius10),
                 onTap: _hasError ? null : _cycleSpeed,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
@@ -198,7 +204,7 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF9F7BFF).withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppSizes.radius10),
                   ),
                   child: Text(
                     '${_speed.toStringAsFixed(1)}x',
@@ -231,7 +237,9 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.paddingSmall,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -269,7 +277,7 @@ class _PlayButton extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.radius20),
         onTap: onTap,
         child: Ink(
           decoration: BoxDecoration(
@@ -291,7 +299,7 @@ class _PlayButton extends StatelessWidget {
                 ? Icons.error_outline
                 : (isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
             color: Colors.white,
-            size: 22,
+            size: AppSizes.icon22,
           ),
         ),
       ),

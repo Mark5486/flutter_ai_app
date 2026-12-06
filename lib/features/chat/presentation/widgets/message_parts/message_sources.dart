@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../domain/entities/message_source.dart';
@@ -56,10 +57,10 @@ class MessageSources extends StatelessWidget {
             children: [
               const Icon(
                 Icons.travel_explore,
-                size: 14,
+                size: AppSizes.icon14,
                 color: Color(0xFF00D4A0),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSizes.paddingExtraSmall),
               Text(
                 context.l10n.sources,
                 style: const TextStyle(
@@ -70,7 +71,7 @@ class MessageSources extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSizes.paddingExtraSmall),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -89,12 +90,12 @@ class MessageSources extends StatelessWidget {
 
     return InkWell(
       onTap: () => _openSource(context, source.url),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: const Color(0xFF00D4A0).withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
           border: Border.all(
             color: const Color(0xFF00D4A0).withValues(alpha: 0.35),
           ),
@@ -104,7 +105,7 @@ class MessageSources extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.link, size: 12, color: Color(0xFF00D4A0)),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSizes.paddingExtraSmall),
             Flexible(
               child: Text(
                 host.isNotEmpty ? host : source.title,

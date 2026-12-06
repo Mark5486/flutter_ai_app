@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 
 class AppTheme {
   static const Color background = Color(0xFF0B0819);
@@ -49,7 +50,9 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: const Color(0xFF1B1730),
         contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -59,17 +62,19 @@ class AppTheme {
         iconColor: primaryDeep,
         prefixIconColor: Colors.black.withValues(alpha: 0.45),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           borderSide: const BorderSide(color: primaryDeep, width: 1.6),
         ),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: primaryDeep,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radius14),
+        ),
       ),
       dividerTheme: DividerThemeData(
         color: Colors.black.withValues(alpha: 0.08),
@@ -100,7 +105,9 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: surfaceHigh,
         contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -110,17 +117,19 @@ class AppTheme {
         iconColor: primary,
         prefixIconColor: Colors.white.withValues(alpha: 0.55),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           borderSide: const BorderSide(color: primary, width: 1.6),
         ),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: primary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radius14),
+        ),
       ),
       dividerTheme: DividerThemeData(
         color: Colors.white.withValues(alpha: 0.08),

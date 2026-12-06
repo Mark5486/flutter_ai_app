@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
@@ -18,7 +19,9 @@ Future<void> showProfileMenuSheet(BuildContext context) {
     backgroundColor: const Color(0xFF151027),
     barrierColor: Colors.black54,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppSizes.radius28),
+      ),
     ),
     builder: (_) => const ProfileMenuSheet(),
   );
@@ -52,11 +55,16 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.paddingLarge,
+              AppSizes.gap20,
+              AppSizes.paddingLarge,
+              AppSizes.paddingMedium,
+            ),
             child: Row(
               children: [
                 const ProfileAvatar(size: 56),
-                const SizedBox(width: 16),
+                const SizedBox(width: AppSizes.paddingMedium),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,7 +80,7 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
                         ),
                       ),
                       if (user?.email != null && user!.email.isNotEmpty) ...[
-                        const SizedBox(height: 2),
+                        const SizedBox(height: AppSizes.gap2),
                         Text(
                           user.email,
                           maxLines: 1,
@@ -90,7 +98,7 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
             ),
           ),
           Divider(height: 1, color: Colors.white.withValues(alpha: 0.06)),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSizes.paddingExtraSmall),
           _SheetAction(
             icon: Icons.add_a_photo_rounded,
             label: l10n.changePhoto,
@@ -110,7 +118,7 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
             isDestructive: true,
             onTap: _updatingPhoto ? null : _signOut,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.paddingSmall),
         ],
       ),
     );
@@ -216,8 +224,15 @@ class _SheetAction extends StatelessWidget {
 
     return ListTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 2),
-      leading: Icon(icon, color: color.withValues(alpha: 0.9), size: 22),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.paddingLarge,
+        vertical: AppSizes.gap2,
+      ),
+      leading: Icon(
+        icon,
+        color: color.withValues(alpha: 0.9),
+        size: AppSizes.icon22,
+      ),
       title: Text(
         label,
         style: TextStyle(

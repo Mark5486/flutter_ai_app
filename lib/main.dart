@@ -1,10 +1,12 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/core/di/auth_locator.dart';
 import 'package:flutter_ai_app/core/di/settings_locator.dart';
+import 'package:flutter_ai_app/core/services/bloc_observer.dart';
 import 'package:flutter_ai_app/core/services/routing_service.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
 import 'package:flutter_ai_app/core/utils/service_locator.dart';
@@ -16,6 +18,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if (kDebugMode) {
+    Bloc.observer = const AppBlocObserver();
+  }
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 

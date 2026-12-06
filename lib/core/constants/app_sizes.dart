@@ -16,6 +16,28 @@ abstract final class AppSizes {
   static const double iconLarge = 32;
   static const double iconExtraLarge = 48;
 
+  static const double gap2 = 2;
+  static const double gap6 = 6;
+  static const double gap10 = 10;
+  static const double gap12 = 12;
+  static const double gap14 = 14;
+  static const double gap18 = 18;
+  static const double gap20 = 20;
+  static const double gap28 = 28;
+  static const double gap36 = 36;
+  static const double gap44 = 44;
+
+  static const double radius10 = 10;
+  static const double radius14 = 14;
+  static const double radius18 = 18;
+  static const double radius20 = 20;
+  static const double radius28 = 28;
+
+  static const double icon14 = 14;
+  static const double icon15 = 15;
+  static const double icon20 = 20;
+  static const double icon22 = 22;
+
   static const double buttonHeight = 52;
   static const double textFieldHeight = 56;
 

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 
 class MessageImage extends StatelessWidget {
   const MessageImage({super.key, required this.imageUrl});
@@ -30,7 +31,10 @@ class MessageImage extends StatelessWidget {
       );
     }
 
-    return ClipRRect(borderRadius: BorderRadius.circular(12), child: image);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+      child: image,
+    );
   }
 
   Widget _decodeDataUrl() {
@@ -47,7 +51,7 @@ class MessageImage extends StatelessWidget {
 
   Widget _brokenImage() {
     return const SizedBox(
-      height: 120,
+      height: AppSizes.mediaPreviewHeight,
       width: 200,
       child: Center(
         child: Icon(Icons.broken_image_outlined, color: Colors.white70),

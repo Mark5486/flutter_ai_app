@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageThoughts extends StatefulWidget {
@@ -23,16 +24,16 @@ class _MessageThoughtsState extends State<MessageThoughts> {
         children: [
           InkWell(
             onTap: () => setState(() => _expanded = !_expanded),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   _expanded ? Icons.psychology : Icons.psychology_outlined,
-                  size: 15,
+                  size: AppSizes.icon15,
                   color: const Color(0xFF9F7BFF),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSizes.paddingExtraSmall),
                 Text(
                   _expanded
                       ? context.l10n.hideThinking
@@ -45,7 +46,7 @@ class _MessageThoughtsState extends State<MessageThoughts> {
                 ),
                 Icon(
                   _expanded ? Icons.expand_less : Icons.expand_more,
-                  size: 15,
+                  size: AppSizes.icon15,
                   color: const Color(0xFF9F7BFF),
                 ),
               ],
@@ -53,13 +54,13 @@ class _MessageThoughtsState extends State<MessageThoughts> {
           ),
           if (_expanded)
             Container(
-              margin: const EdgeInsets.only(top: 6),
-              padding: const EdgeInsets.all(10),
+              margin: const EdgeInsets.only(top: AppSizes.gap6),
+              padding: const EdgeInsets.all(AppSizes.gap10),
               width: double.infinity,
               constraints: const BoxConstraints(maxHeight: 220),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.radius10),
                 border: Border.all(
                   color: const Color(0xFF9F7BFF).withValues(alpha: 0.2),
                 ),

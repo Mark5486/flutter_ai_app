@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entity/attachment_entity.dart';
@@ -99,7 +100,9 @@ class _ChatInputFieldState extends State<ChatInputField> {
                     ),
                   if (attachmentState is AttachmentFailure)
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.paddingMedium,
+                      ),
                       child: Align(
                         alignment: Alignment.centerRight,
                         child: Text(
@@ -114,8 +117,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                   if (audioState is AudioRecorded)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
+                        horizontal: AppSizes.paddingMedium,
+                        vertical: AppSizes.paddingExtraSmall,
                       ),
                       child: Align(
                         alignment: Alignment.centerRight,
@@ -130,8 +133,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                   if (audioState is AudioUploading)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
+                        horizontal: AppSizes.paddingMedium,
+                        vertical: AppSizes.paddingExtraSmall,
                       ),
                       child: Align(
                         alignment: Alignment.centerRight,
@@ -141,8 +144,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                   if (audioState is AudioReady)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
+                        horizontal: AppSizes.paddingMedium,
+                        vertical: AppSizes.paddingExtraSmall,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -165,8 +168,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                   if (audioState is AudioFailure)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
+                        horizontal: AppSizes.paddingMedium,
+                        vertical: AppSizes.paddingExtraSmall,
                       ),
                       child: Align(
                         alignment: Alignment.centerRight,
@@ -181,10 +184,15 @@ class _ChatInputFieldState extends State<ChatInputField> {
                       ),
                     ),
                   Container(
-                    margin: const EdgeInsets.fromLTRB(10, 6, 10, 10),
+                    margin: const EdgeInsets.fromLTRB(
+                      AppSizes.gap10,
+                      AppSizes.gap6,
+                      AppSizes.gap10,
+                      AppSizes.gap10,
+                    ),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 4,
+                      horizontal: AppSizes.paddingExtraSmall,
+                      vertical: AppSizes.paddingExtraSmall,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF151230),
@@ -246,8 +254,8 @@ class _ChatInputFieldState extends State<ChatInputField> {
                           icon:
                               attachmentState is AttachmentPicking
                                   ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
+                                    width: AppSizes.gap20,
+                                    height: AppSizes.gap20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
                                     ),

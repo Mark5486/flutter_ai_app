@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/di/core_locator.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
+import 'package:flutter_ai_app/core/widgets/loading_view.dart';
 import 'package:flutter_ai_app/features/chat/domain/entities/chat_message.dart';
 import 'package:flutter_ai_app/features/chat/domain/usecases/get_messages_usecase.dart';
 
@@ -80,7 +82,7 @@ class _ChatSearchPageState extends State<ChatSearchPage> {
 
   Widget _buildBody(List<ChatMessage> results) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     if (_query.trim().isEmpty) {
@@ -92,19 +94,24 @@ class _ChatSearchPageState extends State<ChatSearchPage> {
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.paddingMedium,
+        AppSizes.gap12,
+        AppSizes.paddingMedium,
+        AppSizes.paddingLarge,
+      ),
       itemCount: results.length,
       separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final message = results[index];
 
         return ListTile(
-          contentPadding: const EdgeInsets.symmetric(vertical: 6),
+          contentPadding: const EdgeInsets.symmetric(vertical: AppSizes.gap6),
           leading: Icon(
             message.sender == MessageSender.user
                 ? Icons.person_outline_rounded
                 : Icons.smart_toy_outlined,
-            size: 20,
+            size: AppSizes.icon20,
           ),
           title: Text(
             message.text,
@@ -126,7 +133,7 @@ class _CenteredNote extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(AppSizes.paddingExtraLarge),
         child: Text(
           text,
           textAlign: TextAlign.center,

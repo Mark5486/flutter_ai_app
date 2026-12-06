@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
@@ -14,7 +15,12 @@ class SettingsPage extends StatelessWidget {
       body: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, state) {
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.paddingMedium,
+              AppSizes.paddingSmall,
+              AppSizes.paddingMedium,
+              AppSizes.paddingExtraLarge,
+            ),
             children: [
               _SectionTitle(text: context.l10n.appearance),
               _ChoiceTile(
@@ -44,7 +50,7 @@ class SettingsPage extends StatelessWidget {
                       ThemeMode.dark,
                     ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.paddingLarge),
               _SectionTitle(text: context.l10n.language),
               _ChoiceTile(
                 icon: Icons.translate_rounded,
@@ -80,7 +86,12 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.paddingExtraSmall,
+        AppSizes.paddingSmall,
+        AppSizes.paddingExtraSmall,
+        AppSizes.paddingSmall,
+      ),
       child: Text(
         text,
         style: TextStyle(
@@ -112,19 +123,22 @@ class _ChoiceTile extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: AppSizes.paddingSmall),
       child: Material(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppSizes.radius14),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppSizes.radius14),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.gap14,
+              vertical: AppSizes.gap14,
+            ),
             child: Row(
               children: [
-                Icon(icon, size: 20, color: AppTheme.primary),
-                const SizedBox(width: 12),
+                Icon(icon, size: AppSizes.icon20, color: AppTheme.primary),
+                const SizedBox(width: AppSizes.gap12),
                 Expanded(
                   child: Text(
                     label,
@@ -138,7 +152,7 @@ class _ChoiceTile extends StatelessWidget {
                 if (selected)
                   const Icon(
                     Icons.check_circle_rounded,
-                    size: 20,
+                    size: AppSizes.icon20,
                     color: AppTheme.accent,
                   ),
               ],

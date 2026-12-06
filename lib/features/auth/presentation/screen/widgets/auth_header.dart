@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
 
 class AuthHeader extends StatefulWidget {
@@ -62,7 +63,7 @@ class _AuthHeaderState extends State<AuthHeader>
             return Transform.scale(scale: scale, child: child);
           },
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: AppSizes.paddingLarge),
         Text(
           widget.title,
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -70,7 +71,7 @@ class _AuthHeaderState extends State<AuthHeader>
             letterSpacing: -0.5,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.paddingSmall),
         Text(
           widget.subtitle,
           style: Theme.of(

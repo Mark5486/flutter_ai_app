@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
 
 class CustomPrimaryButton extends StatelessWidget {
@@ -23,7 +24,7 @@ class CustomPrimaryButton extends StatelessWidget {
             isLoading
                 ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
                 : null,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
         boxShadow: isLoading ? null : AppTheme.softGlow,
       ),
       child: ElevatedButton(
@@ -33,14 +34,14 @@ class CustomPrimaryButton extends StatelessWidget {
           shadowColor: Colors.transparent,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           ),
         ),
         child:
             isLoading
                 ? const SizedBox(
-                  height: 24,
-                  width: 24,
+                  height: AppSizes.paddingLarge,
+                  width: AppSizes.paddingLarge,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
                     color: Colors.white,

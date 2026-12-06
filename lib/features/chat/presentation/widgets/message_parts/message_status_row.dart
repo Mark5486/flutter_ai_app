@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/entities/chat_message.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 
 class MessageStatusRow extends StatelessWidget {
@@ -23,14 +24,14 @@ class MessageStatusRow extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(
-              width: 12,
-              height: 12,
+              width: AppSizes.gap12,
+              height: AppSizes.gap12,
               child: CircularProgressIndicator(
                 strokeWidth: 1.5,
                 color: Colors.white70,
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: AppSizes.gap6),
             Text(
               context.l10n.sending,
               style: const TextStyle(color: Colors.white70, fontSize: 11),
@@ -42,14 +43,18 @@ class MessageStatusRow extends StatelessWidget {
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: Colors.white, size: 15),
-            const SizedBox(width: 4),
+            const Icon(
+              Icons.error_outline,
+              color: Colors.white,
+              size: AppSizes.icon15,
+            ),
+            const SizedBox(width: AppSizes.paddingExtraSmall),
             Text(
               context.l10n.sendFailed,
               style: const TextStyle(color: Colors.white, fontSize: 11),
             ),
             if (onRetry != null) ...[
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSizes.paddingSmall),
               InkWell(
                 onTap: onRetry,
                 child: Text(
@@ -72,9 +77,9 @@ class MessageStatusRow extends StatelessWidget {
             const Icon(
               Icons.done_all_rounded,
               color: Color(0xFF00D4A0),
-              size: 14,
+              size: AppSizes.icon14,
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSizes.paddingExtraSmall),
             Text(
               context.l10n.sent,
               style: const TextStyle(color: Colors.white60, fontSize: 11),

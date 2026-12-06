@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 
 class CustomSocialButton extends StatelessWidget {
   const CustomSocialButton({
@@ -20,7 +21,7 @@ class CustomSocialButton extends StatelessWidget {
       height: 54,
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
         border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
       ),
       child: OutlinedButton.icon(
@@ -30,7 +31,7 @@ class CustomSocialButton extends StatelessWidget {
           foregroundColor: Colors.white,
           side: BorderSide.none,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLarge),
           ),
         ),
         icon: Icon(icon, size: 26, color: Colors.white),

@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
@@ -39,7 +40,7 @@ class _HomeViewContent extends StatelessWidget {
               builder: (context, constraints) {
                 return Center(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(AppSizes.paddingLarge),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
                         minHeight: constraints.maxHeight - 48,
@@ -63,24 +64,26 @@ class _HomeViewContent extends StatelessWidget {
                                 size: 58,
                               ),
                             ),
-                            const SizedBox(height: 28),
+                            const SizedBox(height: AppSizes.gap28),
                             Text(
                               context.l10n.homeTitle,
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(fontWeight: FontWeight.w800),
                             ),
-                            const SizedBox(height: 10),
+                            const SizedBox(height: AppSizes.gap10),
                             Text(
                               context.l10n.homeSubtitle,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(color: Colors.white70),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 36),
+                            const SizedBox(height: AppSizes.gap36),
                             Container(
                               decoration: BoxDecoration(
                                 gradient: AppTheme.primaryGradient,
-                                borderRadius: BorderRadius.circular(18),
+                                borderRadius: BorderRadius.circular(
+                                  AppSizes.radius18,
+                                ),
                                 boxShadow: AppTheme.softGlow,
                               ),
                               child: ElevatedButton.icon(
@@ -97,11 +100,13 @@ class _HomeViewContent extends StatelessWidget {
                                   shadowColor: Colors.transparent,
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 32,
-                                    vertical: 16,
+                                    horizontal: AppSizes.paddingExtraLarge,
+                                    vertical: AppSizes.paddingMedium,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(18),
+                                    borderRadius: BorderRadius.circular(
+                                      AppSizes.radius18,
+                                    ),
                                   ),
                                 ),
                                 onPressed: () {
