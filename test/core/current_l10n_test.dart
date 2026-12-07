@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_ai_app/core/errors/failures.dart';
 import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
+import 'package:flutter_ai_app/core/l10n/failure_localizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

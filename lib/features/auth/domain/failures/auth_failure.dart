@@ -1,76 +1,54 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
+
+import '../../../../core/errors/failure_kind.dart';
 
 abstract class AuthFailure extends Equatable {
-  final String? _custom;
+  const AuthFailure(this.kind, {this.detail, this.code});
+
+  final FailureKind kind;
+  final String? detail;
   final String? code;
 
-  const AuthFailure({String? message, this.code}) : _custom = message;
-
-  String get defaultMessage;
-
-  String get message => _custom ?? defaultMessage;
-
   @override
-  List<Object?> get props => [message, code];
+  List<Object?> get props => [kind, detail, code];
 }
 
 class InvalidEmailPasswordFailure extends AuthFailure {
-  const InvalidEmailPasswordFailure([String? message])
-    : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authWrongCredentials;
+  const InvalidEmailPasswordFailure([String? detail])
+    : super(FailureKind.authInvalidCredentials, detail: detail);
 }
 
 class EmailAlreadyInUseFailure extends AuthFailure {
-  const EmailAlreadyInUseFailure([String? message]) : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authEmailInUseLong;
+  const EmailAlreadyInUseFailure([String? detail])
+    : super(FailureKind.authEmailInUse, detail: detail);
 }
 
 class WeakPasswordFailure extends AuthFailure {
-  const WeakPasswordFailure([String? message]) : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authWeakPasswordLong;
+  const WeakPasswordFailure([String? detail])
+    : super(FailureKind.authWeakPassword, detail: detail);
 }
 
 class UserNotFoundFailure extends AuthFailure {
-  const UserNotFoundFailure([String? message]) : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authNoAccountForEmail;
+  const UserNotFoundFailure([String? detail])
+    : super(FailureKind.authUserNotFound, detail: detail);
 }
 
 class GoogleSignInCancelledFailure extends AuthFailure {
-  const GoogleSignInCancelledFailure([String? message])
-    : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authGoogleCancelled;
+  const GoogleSignInCancelledFailure([String? detail])
+    : super(FailureKind.authGoogleCancelled, detail: detail);
 }
 
 class GoogleSignInUnavailableFailure extends AuthFailure {
-  const GoogleSignInUnavailableFailure([String? message])
-    : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authGoogleUnavailable;
+  const GoogleSignInUnavailableFailure([String? detail])
+    : super(FailureKind.authGoogleUnavailable, detail: detail);
 }
 
 class NetworkAuthFailure extends AuthFailure {
-  const NetworkAuthFailure([String? message]) : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authCheckConnectionRetry;
+  const NetworkAuthFailure([String? detail])
+    : super(FailureKind.authNetwork, detail: detail);
 }
 
 class ServerAuthFailure extends AuthFailure {
-  const ServerAuthFailure(String message, {super.code})
-    : super(message: message);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.authServerConnection;
+  const ServerAuthFailure(String detail, {super.code})
+    : super(FailureKind.authServer, detail: detail);
 }

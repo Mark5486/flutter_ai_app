@@ -1,63 +1,45 @@
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
+import 'failure_kind.dart';
 
 abstract class AppException implements Exception {
-  final String? _custom;
+  const AppException(this.kind, {this.detail});
 
-  const AppException([String? message]) : _custom = message;
-
-  String get defaultMessage;
-
-  String get message => _custom ?? defaultMessage;
+  final FailureKind kind;
+  final String? detail;
 
   @override
-  String toString() => message;
+  String toString() => detail ?? kind.name;
 }
 
 class ServerException extends AppException {
-  const ServerException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errServer;
+  const ServerException([String? detail])
+    : super(FailureKind.server, detail: detail);
 }
 
 class NetworkException extends AppException {
-  const NetworkException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errNetwork;
+  const NetworkException([String? detail])
+    : super(FailureKind.network, detail: detail);
 }
 
 class CacheException extends AppException {
-  const CacheException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errCache;
+  const CacheException([String? detail])
+    : super(FailureKind.cache, detail: detail);
 }
 
 class AuthenticationException extends AppException {
-  const AuthenticationException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errAuth;
+  const AuthenticationException([String? detail])
+    : super(FailureKind.auth, detail: detail);
 }
 
 class PermissionException extends AppException {
-  const PermissionException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errPermission;
+  const PermissionException([String? detail])
+    : super(FailureKind.permission, detail: detail);
 }
 
 class FileException extends AppException {
-  const FileException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errFile;
+  const FileException([String? detail])
+    : super(FailureKind.file, detail: detail);
 }
 
 class AIException extends AppException {
-  const AIException([super.message]);
-
-  @override
-  String get defaultMessage => CurrentL10n.strings.errAi;
+  const AIException([String? detail]) : super(FailureKind.ai, detail: detail);
 }

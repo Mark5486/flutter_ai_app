@@ -1,3 +1,4 @@
+import 'package:flutter_ai_app/core/l10n/failure_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/usecases/edit_message_usecase.dart';
 import 'chat_actor_state.dart';

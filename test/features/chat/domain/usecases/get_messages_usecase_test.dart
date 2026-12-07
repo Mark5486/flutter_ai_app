@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_ai_app/features/chat/domain/usecases/get_messages_usecase.dart';
+import 'package:flutter_ai_app/core/l10n/failure_localizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

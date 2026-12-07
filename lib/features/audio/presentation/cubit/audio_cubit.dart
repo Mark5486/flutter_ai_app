@@ -4,6 +4,7 @@ import 'package:flutter_ai_app/features/audio/domain/usecases/stop_recording_use
     show StopRecordingUseCase;
 import 'package:flutter_ai_app/features/audio/domain/usecases/upload_audio_usecase.dart';
 import 'package:flutter_ai_app/features/audio/domain/usecases/transcribe_audio_usecase.dart';
+import 'package:flutter_ai_app/core/l10n/failure_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'audio_state.dart';

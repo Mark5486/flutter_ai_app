@@ -1,0 +1,18 @@
+enum FailureKind {
+  server,
+  network,
+  cache,
+  auth,
+  permission,
+  file,
+  ai,
+  unknown,
+  authInvalidCredentials,
+  authEmailInUse,
+  authWeakPassword,
+  authUserNotFound,
+  authGoogleCancelled,
+  authGoogleUnavailable,
+  authNetwork,
+  authServer,
+}

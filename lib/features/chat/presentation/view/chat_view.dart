@@ -1,5 +1,6 @@
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/dark_surface.dart';
+import 'package:flutter_ai_app/core/l10n/failure_localizer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/di/attachment_locator.dart';
 import 'package:flutter_ai_app/core/theme/text_styles.dart';

@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 import 'exceptions.dart';
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 mixin FirebaseErrorHandler {
   Exception handleFirebaseException(Object error) {
@@ -13,38 +13,24 @@ mixin FirebaseErrorHandler {
   }
 
   AuthenticationException _handleAuthException(FirebaseAuthException error) {
-    switch (error.code) {
-      case 'invalid-email':
-        return AuthenticationException(CurrentL10n.strings.authInvalidEmail);
+    final strings = CurrentL10n.strings;
 
-      case 'user-disabled':
-        return AuthenticationException(CurrentL10n.strings.authUserDisabled);
-
-      case 'user-not-found':
-        return AuthenticationException(CurrentL10n.strings.authUserNotFound);
-
-      case 'wrong-password':
-      case 'invalid-credential':
-        return AuthenticationException(
-          CurrentL10n.strings.authWrongCredentials,
-        );
-
-      case 'email-already-in-use':
-        return AuthenticationException(CurrentL10n.strings.authEmailInUse);
-
-      case 'weak-password':
-        return AuthenticationException(CurrentL10n.strings.authWeakPassword);
-
-      case 'too-many-requests':
-        return AuthenticationException(CurrentL10n.strings.authTooManyRequests);
-
-      case 'network-request-failed':
-        return AuthenticationException(CurrentL10n.strings.authCheckConnection);
-
-      default:
-        return AuthenticationException(
-          error.message ?? CurrentL10n.strings.authGenericError,
-        );
-    }
+    return switch (error.code) {
+      'invalid-email' => AuthenticationException(strings.authInvalidEmail),
+      'user-disabled' => AuthenticationException(strings.authUserDisabled),
+      'user-not-found' => AuthenticationException(strings.authUserNotFound),
+      'wrong-password' || 'invalid-credential' => AuthenticationException(
+        strings.authWrongCredentials,
+      ),
+      'email-already-in-use' => AuthenticationException(strings.authEmailInUse),
+      'weak-password' => AuthenticationException(strings.authWeakPassword),
+      'too-many-requests' => AuthenticationException(
+        strings.authTooManyRequests,
+      ),
+      'network-request-failed' => AuthenticationException(
+        strings.authCheckConnection,
+      ),
+      _ => AuthenticationException(error.message ?? strings.authGenericError),
+    };
   }
 }
