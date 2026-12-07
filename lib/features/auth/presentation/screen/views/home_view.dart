@@ -3,6 +3,7 @@ import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -90,10 +91,7 @@ class _HomeViewContent extends StatelessWidget {
                                 icon: const Icon(Icons.auto_awesome_rounded),
                                 label: Text(
                                   context.l10n.startChat,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                  style: AppTextStyles.ctaLabel,
                                 ),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.transparent,

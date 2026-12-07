@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entity/attachment_entity.dart';
@@ -296,7 +297,7 @@ class _ChatInputFieldState extends State<ChatInputField> {
                           child: TextField(
                             controller: _controller,
                             focusNode: _focusNode,
-                            style: const TextStyle(color: Colors.white),
+                            style: AppTextStyles.inputText,
                             cursorColor: const Color(0xFF9F7BFF),
                             decoration: InputDecoration(
                               hintText: context.l10n.inputHint,

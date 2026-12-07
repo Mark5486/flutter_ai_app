@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
 class MessageMarkdown extends StatefulWidget {
@@ -100,6 +101,6 @@ class _MessageMarkdownState extends State<MessageMarkdown>
   }
 
   TextStyle _baseTextStyle(BuildContext context) {
-    return const TextStyle(color: Colors.white, fontSize: 15, height: 1.45);
+    return AppTextStyles.chatMessageBody;
   }
 }

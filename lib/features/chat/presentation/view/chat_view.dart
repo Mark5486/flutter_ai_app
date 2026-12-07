@@ -2,6 +2,7 @@ import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/dark_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/di/attachment_locator.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_ai_app/core/widgets/loading_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

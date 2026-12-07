@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 
 class MessageAudioPlayer extends StatefulWidget {
   const MessageAudioPlayer({super.key, required this.audioUrl});
@@ -191,7 +192,7 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                   _hasError
                       ? context.l10n.voiceMessageUnplayable
                       : context.l10n.voiceMessage,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: AppTextStyles.chatMetaText,
                 ),
               ),
               InkWell(
@@ -245,11 +246,11 @@ class _MessageAudioPlayerState extends State<MessageAudioPlayer> {
                 children: [
                   Text(
                     _formatDuration(_position),
-                    style: const TextStyle(color: Colors.white54, fontSize: 11),
+                    style: AppTextStyles.chatTimestampSmall,
                   ),
                   Text(
                     _formatDuration(_duration),
-                    style: const TextStyle(color: Colors.white54, fontSize: 11),
+                    style: AppTextStyles.chatTimestampSmall,
                   ),
                 ],
               ),

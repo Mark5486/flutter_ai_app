@@ -195,10 +195,7 @@ class _EmptyChatState extends StatelessWidget {
                         Flexible(
                           child: Text(
                             suggestion,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 13,
-                            ),
+                            style: AppTextStyles.chatMetaText,
                           ),
                         ),
                       ],

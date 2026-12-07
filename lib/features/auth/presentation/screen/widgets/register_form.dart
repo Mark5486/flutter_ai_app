@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_routes.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/auth_header.dart';
@@ -127,10 +128,7 @@ class _RegisterFormState extends State<RegisterForm> {
                     children: [
                       TextSpan(
                         text: context.l10n.loginNow,
-                        style: const TextStyle(
-                          color: Color(0xFF9F7BFF),
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: AppTextStyles.authLink,
                       ),
                     ],
                   ),

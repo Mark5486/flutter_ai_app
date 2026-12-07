@@ -59,4 +59,28 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle aiMessage = TextStyle(fontSize: 15, height: 1.6);
+
+  static const TextStyle inputText = TextStyle(color: Colors.white);
+  static const TextStyle ctaLabel = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle listTitleBold = TextStyle(fontWeight: FontWeight.bold);
+  static const TextStyle authLink = TextStyle(
+    color: Color(0xFF9F7BFF),
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle chatMessageBody = TextStyle(
+    color: Colors.white,
+    fontSize: 15,
+    height: 1.45,
+  );
+  static const TextStyle chatMetaText = TextStyle(
+    color: Colors.white70,
+    fontSize: 13,
+  );
+  static const TextStyle chatTimestampSmall = TextStyle(
+    color: Colors.white54,
+    fontSize: 11,
+  );
 }

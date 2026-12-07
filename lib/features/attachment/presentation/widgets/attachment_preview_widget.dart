@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_ai_app/features/attachment/domain/entity/attachment_entity.dart';
 
 class AttachmentPreviewBar extends StatelessWidget {
@@ -59,7 +60,7 @@ class AttachmentPreviewBar extends StatelessWidget {
                   attachment.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: AppTextStyles.listTitleBold,
                 ),
                 Text(
                   attachment.mimeType,

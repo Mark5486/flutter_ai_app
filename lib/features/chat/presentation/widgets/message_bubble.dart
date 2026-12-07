@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/chat_message.dart';
@@ -128,11 +129,7 @@ class MessageBubble extends StatelessWidget {
                               : isUser
                               ? Text(
                                 message.text,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                  height: 1.45,
-                                ),
+                                style: AppTextStyles.chatMessageBody,
                               )
                               : MessageMarkdown(
                                 messageId: message.id,
@@ -231,7 +228,7 @@ class _EditMessageDialogState extends State<_EditMessageDialog> {
         controller: _controller,
         maxLines: 5,
         autofocus: true,
-        style: const TextStyle(color: Colors.white),
+        style: AppTextStyles.inputText,
         decoration: InputDecoration(
           hintText: context.l10n.editMessageHint,
           border: InputBorder.none,

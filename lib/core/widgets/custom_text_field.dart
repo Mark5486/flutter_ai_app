@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
@@ -32,7 +33,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       obscureText: widget.isPassword ? _obscureText : false,
       keyboardType: widget.keyboardType,
       validator: widget.validator,
-      style: const TextStyle(color: Colors.white),
+      style: AppTextStyles.inputText,
       cursorColor: Theme.of(context).colorScheme.primary,
       decoration: InputDecoration(
         labelText: widget.label,

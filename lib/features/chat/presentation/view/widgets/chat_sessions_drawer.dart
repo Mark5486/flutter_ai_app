@@ -14,7 +14,7 @@ class _ChatSessionsDrawer extends StatelessWidget {
               leading: const Icon(Icons.history),
               title: Text(
                 context.l10n.previousChats,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: AppTextStyles.listTitleBold,
               ),
             ),
             const Divider(),

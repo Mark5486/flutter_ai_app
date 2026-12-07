@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ai_app/core/constants/app_sizes.dart';
 import 'package:flutter_ai_app/core/theme/app_theme.dart';
+import 'package:flutter_ai_app/core/theme/text_styles.dart';
 
 class CustomPrimaryButton extends StatelessWidget {
   const CustomPrimaryButton({
@@ -47,13 +48,7 @@ class CustomPrimaryButton extends StatelessWidget {
                     color: Colors.white,
                   ),
                 )
-                : Text(
-                  text,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                : Text(text, style: AppTextStyles.ctaLabel),
       ),
     );
   }
