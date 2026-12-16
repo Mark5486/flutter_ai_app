@@ -16,6 +16,8 @@ String localizeFailure(FailureKind kind) {
     FailureKind.permission => strings.errPermission,
     FailureKind.file => strings.errFile,
     FailureKind.ai => strings.errAi,
+
+    FailureKind.validation => strings.errUnknown,
     FailureKind.unknown => strings.errUnknown,
     FailureKind.authInvalidCredentials => strings.authWrongCredentials,
     FailureKind.authEmailInUse => strings.authEmailInUseLong,
@@ -28,8 +30,34 @@ String localizeFailure(FailureKind kind) {
   };
 }
 
+String localizeValidationError(
+  ValidationError error, {
+  required AppLocalizations strings,
+  int? limit,
+}) {
+  return switch (error) {
+    ValidationError.invalidChatId => strings.invalidChatId,
+    ValidationError.invalidEditData => strings.invalidEditData,
+    ValidationError.cannotSendEmpty => strings.cannotSendEmpty,
+    ValidationError.cannotSaveEmpty => strings.cannotSaveEmpty,
+    ValidationError.messageTooLong => strings.messageTooLong(limit ?? 6000),
+    ValidationError.invalidRetryData => strings.invalidRetryData,
+    ValidationError.imageUnsupportedFormat => strings.imageUnsupportedFormat,
+    ValidationError.imageUnreadable => strings.imageReadFailed,
+    ValidationError.imageSelectionUnreadable => strings.imageReadSelectedFailed,
+    ValidationError.imageTooLarge => strings.imageTooLarge(limit ?? 5),
+  };
+}
+
 extension FailureMessage on Failure {
-  String get message => detail ?? localizeFailure(kind);
+  String get message => switch (this) {
+    ValidationFailure(:final error, :final limit) => localizeValidationError(
+      error,
+      strings: CurrentL10n.strings,
+      limit: limit,
+    ),
+    _ => detail ?? localizeFailure(kind),
+  };
 }
 
 extension AuthFailureMessage on AuthFailure {

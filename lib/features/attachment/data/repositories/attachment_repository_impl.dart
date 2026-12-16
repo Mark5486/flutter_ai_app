@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/errors/failure_mapper.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entity/attachment_entity.dart';
 import '../../domain/repository/attachment_repository.dart';
@@ -18,9 +19,9 @@ class AttachmentRepositoryImpl implements IAttachmentRepository {
 
       return Right(model?.toEntity());
     } on AttachmentValidationException catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ValidationFailure(e.error, limit: e.limit));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 }

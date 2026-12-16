@@ -41,6 +41,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^5.0.0
   mocktail: ^1.0.5  # ⬅️ 
+  fake_cloud_firestore: ^4.0.0  # Firestore fake for the chat service test
   bloc_test: ^10.0.0  # ⬅️
 
 flutter:

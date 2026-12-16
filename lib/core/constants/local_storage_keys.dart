@@ -22,10 +22,3 @@ abstract final class LocalStorageKeys {
 
   static const String cachedMessagesPrefix = 'cached_messages_';
 }
-
-abstract final class HiveBoxes {
-  static const String chatHistory = 'chat_history_box';
-  static const String cachedMessages = 'cached_messages_box';
-  static const String userPreferences = 'user_preferences_box';
-  static const String aiMemories = 'ai_memories_box';
-}

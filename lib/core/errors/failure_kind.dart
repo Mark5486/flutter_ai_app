@@ -6,6 +6,7 @@ enum FailureKind {
   permission,
   file,
   ai,
+  validation,
   unknown,
   authInvalidCredentials,
   authEmailInUse,

@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../entities/chat_message.dart';
 import '../repositories/i_chat_repository.dart';
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class GetMessagesUseCase {
   final IChatRepository repository;
@@ -15,7 +15,7 @@ class GetMessagesUseCase {
   }) {
     if (chatId.isEmpty) {
       return Stream.value(
-        Left(ServerFailure(CurrentL10n.strings.invalidChatId)),
+        const Left(ValidationFailure(ValidationError.invalidChatId)),
       );
     }
 

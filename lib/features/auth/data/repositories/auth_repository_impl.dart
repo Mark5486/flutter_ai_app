@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_ai_app/core/errors/failure_mapper.dart';
 import 'package:flutter_ai_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:flutter_ai_app/features/auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/user_entity.dart';
@@ -42,7 +43,7 @@ class AuthRepositoryImpl implements IAuthRepository {
         ),
       );
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
 
@@ -69,7 +70,7 @@ class AuthRepositoryImpl implements IAuthRepository {
         ),
       );
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
 
@@ -82,7 +83,7 @@ class AuthRepositoryImpl implements IAuthRepository {
       if (e.message == 'CANCELED_BY_USER') {
         return const Left(GoogleSignInCancelledFailure());
       }
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     } on PlatformException catch (e) {
       if (e.code == 'sign_in_canceled') {
         return const Left(GoogleSignInCancelledFailure());
@@ -104,7 +105,7 @@ class AuthRepositoryImpl implements IAuthRepository {
       }
       return Left(_handleFirebaseAuthException(e));
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
 
@@ -116,7 +117,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     } on FirebaseAuthException catch (e) {
       return Left(_handleFirebaseAuthException(e));
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
 
@@ -126,7 +127,7 @@ class AuthRepositoryImpl implements IAuthRepository {
       await _remoteDataSource.logout();
       return const Right(unit);
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
 
@@ -153,13 +154,27 @@ class AuthRepositoryImpl implements IAuthRepository {
       return Left(
         ServerAuthFailure(
           e.message ?? CurrentL10n.strings.authServerConnection,
-          code: e.code,
+          e.code,
         ),
       );
     } catch (e) {
-      return Left(ServerAuthFailure(e.toString()));
+      return Left(_unexpected(e));
     }
   }
+
+  AuthFailure _unexpected(Object error) {
+    if (error is FirebaseException && _isNetworkCode(error.code)) {
+      return const NetworkAuthFailure();
+    }
+
+    return ServerAuthFailure(errorMessage(error));
+  }
+
+  bool _isNetworkCode(String code) =>
+      code == 'network-request-failed' ||
+      code == 'unavailable' ||
+      code == 'deadline-exceeded' ||
+      code == 'retry-limit-exceeded';
 
   AuthFailure _handleFirebaseAuthException(FirebaseAuthException e) {
     switch (e.code) {
@@ -176,7 +191,7 @@ class AuthRepositoryImpl implements IAuthRepository {
       default:
         return ServerAuthFailure(
           e.message ?? CurrentL10n.strings.authLoginProcessError,
-          code: e.code,
+          e.code,
         );
     }
   }

@@ -1,4 +1,4 @@
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
+import '../../../../core/errors/failures.dart';
 
 class AttachmentValidator {
   const AttachmentValidator._();
@@ -11,23 +11,28 @@ class AttachmentValidator {
 
   static const int maxImageSizeBytes = 5 * 1024 * 1024;
 
+  static const int maxImageSizeMb = maxImageSizeBytes ~/ (1024 * 1024);
+
   static void validateImage({
     required String mimeType,
     required int sizeBytes,
   }) {
     if (!allowedImageMimeTypes.contains(mimeType)) {
-      throw AttachmentValidationException(
-        CurrentL10n.strings.imageUnsupportedFormat,
+      throw const AttachmentValidationException(
+        ValidationError.imageUnsupportedFormat,
       );
     }
 
     if (sizeBytes <= 0) {
-      throw AttachmentValidationException(CurrentL10n.strings.imageReadFailed);
+      throw const AttachmentValidationException(
+        ValidationError.imageUnreadable,
+      );
     }
 
     if (sizeBytes > maxImageSizeBytes) {
-      throw AttachmentValidationException(
-        CurrentL10n.strings.imageTooLarge(maxImageSizeBytes ~/ (1024 * 1024)),
+      throw const AttachmentValidationException(
+        ValidationError.imageTooLarge,
+        limit: maxImageSizeMb,
       );
     }
   }
@@ -48,10 +53,11 @@ class AttachmentValidator {
 }
 
 class AttachmentValidationException implements Exception {
-  const AttachmentValidationException(this.message);
+  const AttachmentValidationException(this.error, {this.limit});
 
-  final String message;
+  final ValidationError error;
+  final int? limit;
 
   @override
-  String toString() => message;
+  String toString() => 'AttachmentValidationException(${error.name})';
 }

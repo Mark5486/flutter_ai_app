@@ -29,8 +29,22 @@ class ChatReplyService {
   final FirebaseAuth _auth;
   final http.Client _httpClient;
 
-  static const _backendUrl =
-      'https://flutter-ai-backend.markrafik633.workers.dev';
+  static const String _backendUrl = String.fromEnvironment(
+    'CHAT_WORKER_URL',
+    defaultValue: 'https://flutter-ai-backend.markrafik633.workers.dev',
+  );
+
+  static String get _resolvedBackendUrl {
+    if (_backendUrl.trim().isEmpty) {
+      throw StateError(
+        'CHAT_WORKER_URL is empty. Pass '
+        '--dart-define=CHAT_WORKER_URL=https://<worker-url> when building.',
+      );
+    }
+
+    return _backendUrl.trim();
+  }
+
   static const _contextMessagesLimit = 20;
 
   Future<void> generateAndSaveReply({
@@ -144,7 +158,7 @@ class ChatReplyService {
 
     final response = await _httpClient
         .post(
-          Uri.parse(_backendUrl),
+          Uri.parse(_resolvedBackendUrl),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $idToken',

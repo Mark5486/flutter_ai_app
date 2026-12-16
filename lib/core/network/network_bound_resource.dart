@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../errors/failure_mapper.dart';
 import '../errors/failures.dart';
 
 enum CachePolicy { cacheFirst, networkFirst, networkOnly, cacheOnly }
@@ -59,7 +60,7 @@ mixin NetworkBoundResource {
     } on Failure catch (failure) {
       return Left(failure);
     } catch (error) {
-      return Left(UnknownFailure(error.toString()));
+      return Left(mapError(error));
     }
   }
 }

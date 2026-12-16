@@ -79,6 +79,29 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Restore Firebase config and debug keystore from secrets
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_SERVICES_JSON_B64:-}" ]; then
+            echo "::error::Repository secret GOOGLE_SERVICES_JSON_B64 is not set. See APPLY.md."
+            exit 1
+          fi
+          if [ -z "${DEBUG_KEYSTORE_B64:-}" ]; then
+            echo "::error::Repository secret DEBUG_KEYSTORE_B64 is not set. See APPLY.md."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 --decode > android/app/debug.keystore
+          chmod 600 android/app/debug.keystore
+          python3 -c "import json;json.load(open('android/app/google-services.json'))" || {
+            echo "::error::google-services.json decoded from the secret is not valid JSON"
+            exit 1
+          }
+          echo "::notice::restored android/app/google-services.json and android/app/debug.keystore"
+
       - name: Build debug APK
         run: flutter build apk --debug
 
@@ -162,6 +185,29 @@ jobs:
 
       - name: Generate localizations
         run: flutter gen-l10n
+
+      - name: Restore Firebase config and debug keystore from secrets
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_SERVICES_JSON_B64:-}" ]; then
+            echo "::error::Repository secret GOOGLE_SERVICES_JSON_B64 is not set. See APPLY.md."
+            exit 1
+          fi
+          if [ -z "${DEBUG_KEYSTORE_B64:-}" ]; then
+            echo "::error::Repository secret DEBUG_KEYSTORE_B64 is not set. See APPLY.md."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 --decode > android/app/debug.keystore
+          chmod 600 android/app/debug.keystore
+          python3 -c "import json;json.load(open('android/app/google-services.json'))" || {
+            echo "::error::google-services.json decoded from the secret is not valid JSON"
+            exit 1
+          }
+          echo "::notice::restored android/app/google-services.json and android/app/debug.keystore"
 
       - name: Build debug APK
         run: flutter build apk --debug

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_ai_app/features/audio/domain/entity/audio_entity.dart';
 
+import '../../../../core/errors/failure_mapper.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../attachment/domain/entity/attachment_entity.dart';
 import '../../domain/entities/chat_message.dart';
@@ -22,7 +23,7 @@ class ChatRepositoryImpl implements IChatRepository {
         yield Right(sessions.map((model) => model.toEntity()).toList());
       }
     } catch (error) {
-      yield Left(ServerFailure(error.toString()));
+      yield Left(mapError(error));
     }
   }
 
@@ -32,7 +33,7 @@ class ChatRepositoryImpl implements IChatRepository {
       final chatId = await remoteDataSource.createNewChat();
       return Right(chatId);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -58,7 +59,7 @@ class ChatRepositoryImpl implements IChatRepository {
       }
     } catch (e) {
       if (cached.isEmpty) {
-        yield Left(ServerFailure(e.toString()));
+        yield Left(mapError(e));
       }
     }
   }
@@ -99,7 +100,7 @@ class ChatRepositoryImpl implements IChatRepository {
 
       return Right(models.map((model) => model.toEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -123,7 +124,7 @@ class ChatRepositoryImpl implements IChatRepository {
       );
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -136,7 +137,7 @@ class ChatRepositoryImpl implements IChatRepository {
       await remoteDataSource.retryMessage(chatId, messageId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -150,7 +151,7 @@ class ChatRepositoryImpl implements IChatRepository {
       await remoteDataSource.editMessage(chatId, messageId, newText);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -160,7 +161,7 @@ class ChatRepositoryImpl implements IChatRepository {
       await remoteDataSource.deleteChatSession(chatId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 }

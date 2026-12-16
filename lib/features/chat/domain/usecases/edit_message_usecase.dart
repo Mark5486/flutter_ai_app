@@ -2,9 +2,10 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../repositories/i_chat_repository.dart';
-import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 
 class EditMessageUseCase {
+  static const int maxMessageLength = 6000;
+
   final IChatRepository repository;
 
   EditMessageUseCase(this.repository);
@@ -15,17 +16,22 @@ class EditMessageUseCase {
     required String newText,
   }) async {
     if (chatId.isEmpty || messageId.isEmpty) {
-      return Left(ServerFailure(CurrentL10n.strings.invalidEditData));
+      return const Left(ValidationFailure(ValidationError.invalidEditData));
     }
 
     final text = newText.trim();
 
     if (text.isEmpty) {
-      return Left(ServerFailure(CurrentL10n.strings.cannotSaveEmpty));
+      return const Left(ValidationFailure(ValidationError.cannotSaveEmpty));
     }
 
-    if (text.length > 6000) {
-      return Left(ServerFailure(CurrentL10n.strings.messageTooLong(6000)));
+    if (text.length > maxMessageLength) {
+      return const Left(
+        ValidationFailure(
+          ValidationError.messageTooLong,
+          limit: maxMessageLength,
+        ),
+      );
     }
 
     return await repository.editMessage(chatId, messageId, text);

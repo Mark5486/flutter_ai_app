@@ -6,6 +6,7 @@ abstract class Failure extends Equatable {
   const Failure(this.kind, {this.detail});
 
   final FailureKind kind;
+
   final String? detail;
 
   @override
@@ -48,4 +49,29 @@ class AIFailure extends Failure {
 class UnknownFailure extends Failure {
   const UnknownFailure([String? detail])
     : super(FailureKind.unknown, detail: detail);
+}
+
+enum ValidationError {
+  invalidChatId,
+  invalidEditData,
+  cannotSendEmpty,
+  cannotSaveEmpty,
+  messageTooLong,
+  invalidRetryData,
+  imageUnsupportedFormat,
+  imageUnreadable,
+  imageSelectionUnreadable,
+  imageTooLarge,
+}
+
+class ValidationFailure extends Failure {
+  const ValidationFailure(this.error, {this.limit})
+    : super(FailureKind.validation);
+
+  final ValidationError error;
+
+  final int? limit;
+
+  @override
+  List<Object?> get props => [kind, detail, error, limit];
 }

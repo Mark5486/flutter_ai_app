@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_ai_app/features/audio/data/datasources/audio_remote_data_source.dart';
 import 'package:flutter_ai_app/features/audio/data/datasources/audio_transcription_remote_data_source.dart';
 
+import '../../../../core/errors/failure_mapper.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entity/audio_entity.dart';
 import '../../domain/repository/audio_repository.dart';
@@ -24,7 +25,7 @@ class AudioRepositoryImpl implements IAudioRepository {
 
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -35,7 +36,7 @@ class AudioRepositoryImpl implements IAudioRepository {
 
       return Right(bytes);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -46,7 +47,7 @@ class AudioRepositoryImpl implements IAudioRepository {
 
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -57,7 +58,7 @@ class AudioRepositoryImpl implements IAudioRepository {
 
       return Right(model.toEntity());
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 
@@ -66,7 +67,7 @@ class AudioRepositoryImpl implements IAudioRepository {
     try {
       return Right(await _transcriptionDataSource.transcribe(bytes));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapError(e));
     }
   }
 }

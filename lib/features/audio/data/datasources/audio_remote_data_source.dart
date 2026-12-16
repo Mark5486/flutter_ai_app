@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_ai_app/core/errors/exceptions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_ai_app/core/l10n/current_l10n.dart';
 import 'package:flutter_ai_app/features/audio/data/models/audio_models.dart';
@@ -46,7 +47,7 @@ class AudioRemoteDataSourceImpl implements IAudioRemoteDataSource {
     final hasPermission = await _audioRecorder.hasPermission();
 
     if (!hasPermission) {
-      throw Exception('Microphone permission denied');
+      throw const PermissionException();
     }
 
     const encoder = kIsWeb ? AudioEncoder.opus : AudioEncoder.aacLc;

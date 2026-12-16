@@ -49,6 +49,6 @@ class NetworkAuthFailure extends AuthFailure {
 }
 
 class ServerAuthFailure extends AuthFailure {
-  const ServerAuthFailure(String detail, {super.code})
-    : super(FailureKind.authServer, detail: detail);
+  const ServerAuthFailure([String? detail, String? code])
+    : super(FailureKind.authServer, detail: detail, code: code);
 }
