@@ -27,6 +27,7 @@ String localizeFailure(FailureKind kind) {
     FailureKind.authGoogleUnavailable => strings.authGoogleUnavailable,
     FailureKind.authNetwork => strings.authCheckConnectionRetry,
     FailureKind.authServer => strings.authServerConnection,
+    FailureKind.authReauthenticationRequired => strings.authReauthRequired,
   };
 }
 

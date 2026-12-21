@@ -204,5 +204,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountWarning": "This permanently deletes your account and everything in it: your chats, your messages, your photos and your voice notes. It can't be undone.",
+  "deleteAccountConfirm": "Delete forever",
+  "deleteAccountPasswordPrompt": "Enter your password to confirm.",
+  "deleteAccountDeleting": "Deleting your account...",
+  "deleteAccountDoneTitle": "Your account has been deleted",
+  "deleteAccountDoneBody": "Your chats, messages, photos and voice notes are gone. You can create a new account any time.",
+  "done": "Done",
+  "authReauthRequired": "For your security, sign in again before deleting your account."
 }

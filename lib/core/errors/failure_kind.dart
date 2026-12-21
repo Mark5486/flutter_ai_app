@@ -16,4 +16,5 @@ enum FailureKind {
   authGoogleUnavailable,
   authNetwork,
   authServer,
+  authReauthenticationRequired,
 }

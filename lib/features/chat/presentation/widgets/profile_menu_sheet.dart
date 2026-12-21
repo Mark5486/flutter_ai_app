@@ -9,6 +9,7 @@ import 'package:flutter_ai_app/features/auth/data/utils/profile_photo_encoder.da
 import 'package:flutter_ai_app/features/auth/domain/entities/user_entity.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_state.dart';
+import 'package:flutter_ai_app/features/auth/presentation/screen/widgets/delete_account_dialog.dart';
 import 'package:flutter_ai_app/features/chat/presentation/widgets/profile_avatar.dart';
 
 const int _maxPickedPhotoBytes = 25 * 1024 * 1024;
@@ -118,6 +119,12 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
             isDestructive: true,
             onTap: _updatingPhoto ? null : _signOut,
           ),
+          _SheetAction(
+            icon: Icons.delete_forever_rounded,
+            label: l10n.deleteAccount,
+            isDestructive: true,
+            onTap: _updatingPhoto ? null : _deleteAccount,
+          ),
           const SizedBox(height: AppSizes.paddingSmall),
         ],
       ),
@@ -200,6 +207,16 @@ class _ProfileMenuSheetState extends State<ProfileMenuSheet> {
     }
 
     navigator.pushNamedAndRemoveUntil(AppRoutes.register, (route) => false);
+  }
+
+  Future<void> _deleteAccount() async {
+    final navigator = Navigator.of(context);
+
+    final deleted = await showDeleteAccountDialog(context);
+    if (!deleted || !mounted) return;
+
+    navigator.pop();
+    navigator.pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
   }
 }
 

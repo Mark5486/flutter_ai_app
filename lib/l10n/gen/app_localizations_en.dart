@@ -544,4 +544,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportMessageCount(int count) {
     return '$count messages';
   }
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountWarning =>
+      'This permanently deletes your account and everything in it: your chats, your messages, your photos and your voice notes. It can\'t be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete forever';
+
+  @override
+  String get deleteAccountPasswordPrompt => 'Enter your password to confirm.';
+
+  @override
+  String get deleteAccountDeleting => 'Deleting your account...';
+
+  @override
+  String get deleteAccountDoneTitle => 'Your account has been deleted';
+
+  @override
+  String get deleteAccountDoneBody =>
+      'Your chats, messages, photos and voice notes are gone. You can create a new account any time.';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get authReauthRequired =>
+      'For your security, sign in again before deleting your account.';
 }

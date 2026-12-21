@@ -52,3 +52,8 @@ class ServerAuthFailure extends AuthFailure {
   const ServerAuthFailure([String? detail, String? code])
     : super(FailureKind.authServer, detail: detail, code: code);
 }
+
+class ReauthenticationRequiredFailure extends AuthFailure {
+  const ReauthenticationRequiredFailure([String? detail])
+    : super(FailureKind.authReauthenticationRequired, detail: detail);
+}

@@ -6,6 +6,7 @@ import 'package:flutter_ai_app/features/auth/domain/repositories/auth_repository
 import 'package:flutter_ai_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -30,6 +31,7 @@ void setupAuthLocator() {
         firebaseAuth: getIt<FirebaseAuth>(),
         firestore: getIt<FirebaseFirestore>(),
         googleSignIn: getIt<GoogleSignIn>(),
+        preferences: getIt<SharedPreferences>(),
       ),
     );
   }

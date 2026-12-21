@@ -117,6 +117,17 @@ class AuthCubit extends Cubit<AuthState> {
     }, (_) {});
   }
 
+  Future<void> deleteAccount({String? password}) async {
+    emit(AuthLoading());
+    final result = await _authRepository.deleteAccount(password: password);
+
+    result.fold((failure) {
+      emit(AuthFailureState(failure.message));
+    }, (_) {
+      _currentUser = null;
+    });
+  }
+
   @override
   Future<void> close() async {
     await _authSubscription?.cancel();

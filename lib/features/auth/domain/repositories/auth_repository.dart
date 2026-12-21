@@ -27,4 +27,6 @@ abstract interface class IAuthRepository {
   Future<Either<AuthFailure, UserEntity>> updateProfilePhoto({
     required String photoBase64,
   });
+
+  Future<Either<AuthFailure, Unit>> deleteAccount({String? password});
 }

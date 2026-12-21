@@ -542,4 +542,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String exportMessageCount(int count) {
     return '$count رسالة';
   }
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك نهائيًا؟';
+
+  @override
+  String get deleteAccountWarning =>
+      'هيتم حذف حسابك وكل اللي جواه نهائيًا: المحادثات، الرسائل، الصور، والرسائل الصوتية. مفيش رجوع بعد كده.';
+
+  @override
+  String get deleteAccountConfirm => 'احذف نهائيًا';
+
+  @override
+  String get deleteAccountPasswordPrompt => 'اكتب كلمة المرور للتأكيد.';
+
+  @override
+  String get deleteAccountDeleting => 'جارٍ حذف الحساب...';
+
+  @override
+  String get deleteAccountDoneTitle => 'تم حذف حسابك';
+
+  @override
+  String get deleteAccountDoneBody =>
+      'كل محادثاتك ورسائلك وصورك اتحذفت. تقدر تعمل حساب جديد في أي وقت.';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get authReauthRequired =>
+      'لأمان حسابك، سجّل الدخول تاني قبل حذف الحساب.';
 }

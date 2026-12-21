@@ -197,5 +197,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountTitle": "حذف حسابك نهائيًا؟",
+  "deleteAccountWarning": "هيتم حذف حسابك وكل اللي جواه نهائيًا: المحادثات، الرسائل، الصور، والرسائل الصوتية. مفيش رجوع بعد كده.",
+  "deleteAccountConfirm": "احذف نهائيًا",
+  "deleteAccountPasswordPrompt": "اكتب كلمة المرور للتأكيد.",
+  "deleteAccountDeleting": "جارٍ حذف الحساب...",
+  "deleteAccountDoneTitle": "تم حذف حسابك",
+  "deleteAccountDoneBody": "كل محادثاتك ورسائلك وصورك اتحذفت. تقدر تعمل حساب جديد في أي وقت.",
+  "done": "تم",
+  "authReauthRequired": "لأمان حسابك، سجّل الدخول تاني قبل حذف الحساب."
 }

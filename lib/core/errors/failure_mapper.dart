@@ -66,7 +66,8 @@ Failure failureFromKind(FailureKind kind, [String? detail]) {
     FailureKind.authGoogleCancelled ||
     FailureKind.authGoogleUnavailable ||
     FailureKind.authNetwork ||
-    FailureKind.authServer => UnknownFailure(detail),
+    FailureKind.authServer ||
+    FailureKind.authReauthenticationRequired => UnknownFailure(detail),
   };
 }
 

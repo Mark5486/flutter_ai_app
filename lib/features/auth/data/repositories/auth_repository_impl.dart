@@ -162,6 +162,49 @@ class AuthRepositoryImpl implements IAuthRepository {
     }
   }
 
+  @override
+  Future<Either<AuthFailure, Unit>> deleteAccount({String? password}) async {
+    try {
+      await _remoteDataSource.deleteAccount(password: password);
+      return const Right(unit);
+    } on FormatException catch (e) {
+      if (e.message == 'CANCELED_BY_USER') {
+        return const Left(GoogleSignInCancelledFailure());
+      }
+      return Left(_unexpected(e));
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'wrong-password':
+        case 'invalid-credential':
+          return const Left(InvalidEmailPasswordFailure());
+        case 'requires-recent-login':
+        case 'user-token-expired':
+          return const Left(ReauthenticationRequiredFailure());
+        case 'network-request-failed':
+          return const Left(NetworkAuthFailure());
+        default:
+          return Left(
+            ServerAuthFailure(
+              e.message ?? CurrentL10n.strings.authLoginProcessError,
+              e.code,
+            ),
+          );
+      }
+    } on FirebaseException catch (e) {
+      if (_isNetworkCode(e.code)) {
+        return const Left(NetworkAuthFailure());
+      }
+      return Left(
+        ServerAuthFailure(
+          e.message ?? CurrentL10n.strings.authServerConnection,
+          e.code,
+        ),
+      );
+    } catch (e) {
+      return Left(_unexpected(e));
+    }
+  }
+
   AuthFailure _unexpected(Object error) {
     if (error is FirebaseException && _isNetworkCode(error.code)) {
       return const NetworkAuthFailure();
