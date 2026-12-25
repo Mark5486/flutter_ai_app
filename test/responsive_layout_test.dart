@@ -17,6 +17,8 @@ import 'package:flutter_ai_app/features/chat/presentation/cubit/chat_actor_state
 import 'package:flutter_ai_app/features/chat/presentation/cubit/chat_cubit.dart';
 import 'package:flutter_ai_app/features/chat/presentation/cubit/chat_state.dart';
 import 'package:flutter_ai_app/features/chat/presentation/view/chat_view.dart';
+import 'package:flutter_ai_app/features/reports/domain/usecases/submit_report_usecase.dart';
+import 'package:flutter_ai_app/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:flutter_ai_app/features/settings/data/repositories/settings_repository.dart';
 import 'package:flutter_ai_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter_ai_app/features/settings/presentation/pages/settings_page.dart';
@@ -26,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/mock_chat_repository.dart';
+import 'helpers/mock_reports_repository.dart';
 
 class MockAuth extends MockCubit<AuthState> implements AuthCubit {}
 
@@ -131,6 +134,13 @@ void main() {
               const Stream<ChatActorState>.empty(),
               initialState: const ChatActorInitial(),
             );
+            return c;
+          }(),
+        ),
+        BlocProvider<ReportCubit>.value(
+          value: () {
+            final c = ReportCubit(SubmitReportUseCase(MockReportsRepository()));
+            addTearDown(c.close);
             return c;
           }(),
         ),

@@ -62,6 +62,8 @@ enum ValidationError {
   imageUnreadable,
   imageSelectionUnreadable,
   imageTooLarge,
+  cannotReportEmptyReply,
+  reportNoteTooLong,
 }
 
 class ValidationFailure extends Failure {

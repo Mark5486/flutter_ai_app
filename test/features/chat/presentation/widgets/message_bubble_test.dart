@@ -5,18 +5,25 @@ import 'package:flutter_ai_app/features/chat/domain/entities/message_source.dart
 import 'package:flutter_ai_app/features/chat/domain/usecases/edit_message_usecase.dart';
 import 'package:flutter_ai_app/features/chat/presentation/cubit/chat_actor_cubit.dart';
 import 'package:flutter_ai_app/features/chat/presentation/widgets/message_bubble.dart';
+import 'package:flutter_ai_app/features/reports/domain/usecases/submit_report_usecase.dart';
+import 'package:flutter_ai_app/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ai_app/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/mock_chat_repository.dart';
+import '../../../../helpers/mock_reports_repository.dart';
 
 void main() {
   late MockChatRepository repository;
+  late MockReportsRepository reportsRepository;
+
+  setUpAll(registerReportsTestFallbacks);
 
   setUp(() {
     repository = MockChatRepository();
+    reportsRepository = MockReportsRepository();
   });
 
   ChatActorCubit buildActorCubit() {
@@ -25,9 +32,24 @@ void main() {
     return cubit;
   }
 
-  Widget wrapApp(Widget child, {ChatActorCubit? cubit}) {
-    return BlocProvider<ChatActorCubit>.value(
-      value: cubit ?? buildActorCubit(),
+  ReportCubit buildReportCubit() {
+    final cubit = ReportCubit(SubmitReportUseCase(reportsRepository));
+    addTearDown(cubit.close);
+    return cubit;
+  }
+
+  Widget wrapApp(
+    Widget child, {
+    ChatActorCubit? cubit,
+    ReportCubit? reportCubit,
+  }) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ChatActorCubit>.value(value: cubit ?? buildActorCubit()),
+        BlocProvider<ReportCubit>.value(
+          value: reportCubit ?? buildReportCubit(),
+        ),
+      ],
       child: MaterialApp(
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -291,5 +313,66 @@ void main() {
       ).called(1);
       expect(find.byType(AlertDialog), findsNothing);
     });
+
+    testWidgets('the report action opens the sheet with the six reasons', (
+      tester,
+    ) async {
+      final aiMessage = fakeChatMessage(
+        text: 'رد فيه محتوى مخالف',
+        sender: MessageSender.ai,
+      );
+
+      await tester.pumpWidget(
+        wrapApp(MessageBubble(message: aiMessage, chatId: 'chat-1')),
+      );
+
+      await tester.tap(find.text('بلّغ'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('بلّغ عن الرد'), findsOneWidget);
+      expect(find.text('مضايقة أو تنمّر'), findsOneWidget);
+      expect(find.text('خطاب كراهية'), findsOneWidget);
+      expect(find.text('محتوى جنسي أو غير لائق'), findsOneWidget);
+      expect(find.text('عنف أو تهديد'), findsOneWidget);
+      expect(find.text('إيذاء النفس'), findsOneWidget);
+      expect(find.text('سبب آخر'), findsOneWidget);
+      expect(find.text('إرسال البلاغ'), findsOneWidget);
+    });
+
+    testWidgets(
+      'a sent report closes the sheet and marks the reply as reported',
+      (tester) async {
+        when(
+          () => reportsRepository.submitReport(any()),
+        ).thenAnswer((_) async => const Right(null));
+
+        final aiMessage = fakeChatMessage(
+          text: 'رد فيه محتوى مخالف',
+          sender: MessageSender.ai,
+        );
+
+        await tester.pumpWidget(
+          wrapApp(MessageBubble(message: aiMessage, chatId: 'chat-1')),
+        );
+
+        await tester.tap(find.text('بلّغ'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('خطاب كراهية'));
+        await tester.tap(find.text('خطاب كراهية'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('إرسال البلاغ'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('إرسال البلاغ'));
+        await tester.pumpAndSettle();
+
+        verify(() => reportsRepository.submitReport(any())).called(1);
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(find.text('تم إرسال البلاغ، شكرًا لك.'), findsOneWidget);
+        expect(find.text('تم الإبلاغ'), findsOneWidget);
+        expect(find.text('بلّغ'), findsNothing);
+      },
+    );
   });
 }

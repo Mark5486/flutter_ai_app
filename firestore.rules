@@ -5,6 +5,14 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isKnownReportReason(reason) {
+      return reason in ['harassment', 'hate', 'sexual', 'violence', 'self_harm', 'other'];
+    }
+
     match /users/{uid} {
       allow read, create, update, delete: if signedInAs(uid);
 
@@ -15,6 +23,22 @@ service cloud.firestore {
           allow read, create, update, delete: if signedInAs(uid);
         }
       }
+    }
+
+    match /reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['messageText', 'reason', 'note', 'createdAt'])
+        && request.resource.data.keys().hasAll(['messageText', 'reason', 'note', 'createdAt'])
+        && request.resource.data.messageText is string
+        && request.resource.data.messageText.size() > 0
+        && request.resource.data.messageText.size() <= 20000
+        && request.resource.data.reason is string
+        && isKnownReportReason(request.resource.data.reason)
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.createdAt == request.time;
+
+      allow read, update, delete: if false;
     }
   }
 }

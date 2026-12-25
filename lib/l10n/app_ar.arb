@@ -207,5 +207,29 @@
   "deleteAccountDoneTitle": "تم حذف حسابك",
   "deleteAccountDoneBody": "كل محادثاتك ورسائلك وصورك اتحذفت. تقدر تعمل حساب جديد في أي وقت.",
   "done": "تم",
-  "authReauthRequired": "لأمان حسابك، سجّل الدخول تاني قبل حذف الحساب."
+  "authReauthRequired": "لأمان حسابك، سجّل الدخول تاني قبل حذف الحساب.",
+  "reportReply": "بلّغ",
+  "reportedAlready": "تم الإبلاغ",
+  "reportSheetTitle": "بلّغ عن الرد",
+  "reportSheetSubtitle": "قول لنا إيه المشكلة في الرد ده. نص الرد وأي حاجة تكتبها هنا بيتبعتوا لنا للمراجعة.",
+  "reportReasonHarassment": "مضايقة أو تنمّر",
+  "reportReasonHate": "خطاب كراهية",
+  "reportReasonSexual": "محتوى جنسي أو غير لائق",
+  "reportReasonViolence": "عنف أو تهديد",
+  "reportReasonSelfHarm": "إيذاء النفس",
+  "reportReasonOther": "سبب آخر",
+  "reportDetailsLabel": "تفاصيل إضافية (اختياري)",
+  "reportDetailsHint": "أي حاجة تساعدنا نراجع الرد...",
+  "reportSend": "إرسال البلاغ",
+  "reportSent": "تم إرسال البلاغ، شكرًا لك.",
+  "reportLoginRequired": "لازم تسجّل الدخول عشان تبعت بلاغ.",
+  "reportEmptyReply": "مفيش نص في الرد ده نقدر نبلّغ عنه.",
+  "reportNoteTooLong": "الملاحظة طويلة جدًا. الحد الأقصى {max} حرف.",
+  "@reportNoteTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  }
 }

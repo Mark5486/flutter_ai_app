@@ -575,4 +575,58 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get authReauthRequired =>
       'لأمان حسابك، سجّل الدخول تاني قبل حذف الحساب.';
+
+  @override
+  String get reportReply => 'بلّغ';
+
+  @override
+  String get reportedAlready => 'تم الإبلاغ';
+
+  @override
+  String get reportSheetTitle => 'بلّغ عن الرد';
+
+  @override
+  String get reportSheetSubtitle =>
+      'قول لنا إيه المشكلة في الرد ده. نص الرد وأي حاجة تكتبها هنا بيتبعتوا لنا للمراجعة.';
+
+  @override
+  String get reportReasonHarassment => 'مضايقة أو تنمّر';
+
+  @override
+  String get reportReasonHate => 'خطاب كراهية';
+
+  @override
+  String get reportReasonSexual => 'محتوى جنسي أو غير لائق';
+
+  @override
+  String get reportReasonViolence => 'عنف أو تهديد';
+
+  @override
+  String get reportReasonSelfHarm => 'إيذاء النفس';
+
+  @override
+  String get reportReasonOther => 'سبب آخر';
+
+  @override
+  String get reportDetailsLabel => 'تفاصيل إضافية (اختياري)';
+
+  @override
+  String get reportDetailsHint => 'أي حاجة تساعدنا نراجع الرد...';
+
+  @override
+  String get reportSend => 'إرسال البلاغ';
+
+  @override
+  String get reportSent => 'تم إرسال البلاغ، شكرًا لك.';
+
+  @override
+  String get reportLoginRequired => 'لازم تسجّل الدخول عشان تبعت بلاغ.';
+
+  @override
+  String get reportEmptyReply => 'مفيش نص في الرد ده نقدر نبلّغ عنه.';
+
+  @override
+  String reportNoteTooLong(int max) {
+    return 'الملاحظة طويلة جدًا. الحد الأقصى $max حرف.';
+  }
 }

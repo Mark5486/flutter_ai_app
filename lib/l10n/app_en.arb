@@ -214,5 +214,29 @@
   "deleteAccountDoneTitle": "Your account has been deleted",
   "deleteAccountDoneBody": "Your chats, messages, photos and voice notes are gone. You can create a new account any time.",
   "done": "Done",
-  "authReauthRequired": "For your security, sign in again before deleting your account."
+  "authReauthRequired": "For your security, sign in again before deleting your account.",
+  "reportReply": "Report",
+  "reportedAlready": "Reported",
+  "reportSheetTitle": "Report this reply",
+  "reportSheetSubtitle": "Tell us what's wrong with this reply. The reply text and anything you write here are sent to us for review.",
+  "reportReasonHarassment": "Harassment or bullying",
+  "reportReasonHate": "Hate speech",
+  "reportReasonSexual": "Sexual or inappropriate content",
+  "reportReasonViolence": "Violence or threats",
+  "reportReasonSelfHarm": "Self-harm",
+  "reportReasonOther": "Something else",
+  "reportDetailsLabel": "More details (optional)",
+  "reportDetailsHint": "Anything that helps us review this reply...",
+  "reportSend": "Send report",
+  "reportSent": "Report sent. Thanks for flagging it.",
+  "reportLoginRequired": "Sign in to send a report.",
+  "reportEmptyReply": "There's nothing in this reply to report.",
+  "reportNoteTooLong": "The note is too long. The limit is {max} characters.",
+  "@reportNoteTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  }
 }

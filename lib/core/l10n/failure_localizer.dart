@@ -47,6 +47,10 @@ String localizeValidationError(
     ValidationError.imageUnreadable => strings.imageReadFailed,
     ValidationError.imageSelectionUnreadable => strings.imageReadSelectedFailed,
     ValidationError.imageTooLarge => strings.imageTooLarge(limit ?? 5),
+    ValidationError.cannotReportEmptyReply => strings.reportEmptyReply,
+    ValidationError.reportNoteTooLong => strings.reportNoteTooLong(
+      limit ?? 500,
+    ),
   };
 }
 

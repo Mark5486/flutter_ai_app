@@ -1177,6 +1177,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For your security, sign in again before deleting your account.'**
   String get authReauthRequired;
+
+  /// No description provided for @reportReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportReply;
+
+  /// No description provided for @reportedAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get reportedAlready;
+
+  /// No description provided for @reportSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this reply'**
+  String get reportSheetTitle;
+
+  /// No description provided for @reportSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what\'s wrong with this reply. The reply text and anything you write here are sent to us for review.'**
+  String get reportSheetSubtitle;
+
+  /// No description provided for @reportReasonHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or bullying'**
+  String get reportReasonHarassment;
+
+  /// No description provided for @reportReasonHate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hate speech'**
+  String get reportReasonHate;
+
+  /// No description provided for @reportReasonSexual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual or inappropriate content'**
+  String get reportReasonSexual;
+
+  /// No description provided for @reportReasonViolence.
+  ///
+  /// In en, this message translates to:
+  /// **'Violence or threats'**
+  String get reportReasonViolence;
+
+  /// No description provided for @reportReasonSelfHarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-harm'**
+  String get reportReasonSelfHarm;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportDetailsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'More details (optional)'**
+  String get reportDetailsLabel;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything that helps us review this reply...'**
+  String get reportDetailsHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Thanks for flagging it.'**
+  String get reportSent;
+
+  /// No description provided for @reportLoginRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to send a report.'**
+  String get reportLoginRequired;
+
+  /// No description provided for @reportEmptyReply.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s nothing in this reply to report.'**
+  String get reportEmptyReply;
+
+  /// No description provided for @reportNoteTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long. The limit is {max} characters.'**
+  String reportNoteTooLong(int max);
 }
 
 class _AppLocalizationsDelegate

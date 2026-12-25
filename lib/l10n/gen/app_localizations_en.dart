@@ -577,4 +577,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authReauthRequired =>
       'For your security, sign in again before deleting your account.';
+
+  @override
+  String get reportReply => 'Report';
+
+  @override
+  String get reportedAlready => 'Reported';
+
+  @override
+  String get reportSheetTitle => 'Report this reply';
+
+  @override
+  String get reportSheetSubtitle =>
+      'Tell us what\'s wrong with this reply. The reply text and anything you write here are sent to us for review.';
+
+  @override
+  String get reportReasonHarassment => 'Harassment or bullying';
+
+  @override
+  String get reportReasonHate => 'Hate speech';
+
+  @override
+  String get reportReasonSexual => 'Sexual or inappropriate content';
+
+  @override
+  String get reportReasonViolence => 'Violence or threats';
+
+  @override
+  String get reportReasonSelfHarm => 'Self-harm';
+
+  @override
+  String get reportReasonOther => 'Something else';
+
+  @override
+  String get reportDetailsLabel => 'More details (optional)';
+
+  @override
+  String get reportDetailsHint => 'Anything that helps us review this reply...';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportSent => 'Report sent. Thanks for flagging it.';
+
+  @override
+  String get reportLoginRequired => 'Sign in to send a report.';
+
+  @override
+  String get reportEmptyReply => 'There\'s nothing in this reply to report.';
+
+  @override
+  String reportNoteTooLong(int max) {
+    return 'The note is too long. The limit is $max characters.';
+  }
 }

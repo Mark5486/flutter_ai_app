@@ -13,6 +13,7 @@ import 'message_parts/message_status_row.dart';
 import 'message_parts/message_thoughts.dart';
 import 'package:flutter_ai_app/core/extensions/l10n_extension.dart';
 import '../utils/message_image_sharer.dart';
+import '../../../reports/presentation/widgets/report_reply_button.dart';
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({
@@ -163,7 +164,7 @@ class MessageBubble extends StatelessWidget {
               children: [
                 RepaintBoundary(key: shareKey, child: bubble),
                 if (!isUser && message.text.trim().isNotEmpty)
-                  _ShareReplyButton(shareKey: shareKey, text: message.text),
+                  _ReplyActions(shareKey: shareKey, message: message),
               ],
             );
           },
@@ -367,11 +368,11 @@ class _EditedTogglePill extends StatelessWidget {
   }
 }
 
-class _ShareReplyButton extends StatelessWidget {
-  const _ShareReplyButton({required this.shareKey, required this.text});
+class _ReplyActions extends StatelessWidget {
+  const _ReplyActions({required this.shareKey, required this.message});
 
   final GlobalKey shareKey;
-  final String text;
+  final ChatMessage message;
 
   @override
   Widget build(BuildContext context) {
@@ -380,43 +381,62 @@ class _ShareReplyButton extends StatelessWidget {
         left: AppSizes.gap12,
         bottom: AppSizes.gap6,
       ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-        onTap: () async {
-          final messenger = ScaffoldMessenger.of(context);
-          final failureText = context.l10n.shareFailed;
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _ShareReplyButton(shareKey: shareKey, text: message.text),
+          const SizedBox(width: AppSizes.gap2),
+          ReportReplyButton(message: message),
+        ],
+      ),
+    );
+  }
+}
 
-          final shared = await shareMessageAsImage(
-            boundaryKey: shareKey,
-            text: text,
-          );
+class _ShareReplyButton extends StatelessWidget {
+  const _ShareReplyButton({required this.shareKey, required this.text});
 
-          if (!shared) {
-            messenger
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(failureText)));
-          }
-        },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSizes.gap6,
-            vertical: AppSizes.paddingExtraSmall,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.ios_share_rounded,
-                size: AppSizes.icon14,
-                color: Colors.white38,
-              ),
-              const SizedBox(width: AppSizes.paddingExtraSmall),
-              Text(
-                context.l10n.shareReply,
-                style: const TextStyle(color: Colors.white38, fontSize: 11),
-              ),
-            ],
-          ),
+  final GlobalKey shareKey;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+      onTap: () async {
+        final messenger = ScaffoldMessenger.of(context);
+        final failureText = context.l10n.shareFailed;
+
+        final shared = await shareMessageAsImage(
+          boundaryKey: shareKey,
+          text: text,
+        );
+
+        if (!shared) {
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(failureText)));
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.gap6,
+          vertical: AppSizes.paddingExtraSmall,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.ios_share_rounded,
+              size: AppSizes.icon14,
+              color: Colors.white38,
+            ),
+            const SizedBox(width: AppSizes.paddingExtraSmall),
+            Text(
+              context.l10n.shareReply,
+              style: const TextStyle(color: Colors.white38, fontSize: 11),
+            ),
+          ],
         ),
       ),
     );
