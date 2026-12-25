@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "218133252419-f9ov85g1fedri6lqjj14fva9va8kuvpe.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flutter_ai_app",
+            "certificate_hash": "b54bc1aeecf066003c28ddc081044c81d6444ddf"
+          }
+        },
+        {
           "client_id": "218133252419-rp4fa7v255prdb91cmlincrqb3e6avu5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
